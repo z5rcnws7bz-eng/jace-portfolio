@@ -97,7 +97,7 @@ page({
 <p class="rise">Research, code, row. Repeat.</p>
 <p class="rise">I’m the founder of <a class="brand" href="https://qevora.dev/about/"><img src="assets/qevora.svg" alt="">qevora</a> and a student at Temple University in Philadelphia.</p>
 <p class="rise">I’m looking for software engineering internships and entry-level roles, plus health care shadowing in any specialty, including administration.</p>
-<div class="ilinks rise"><a class="ilink" href="about.html"><span class="swap">${ICON.star}${ICON.right}</span>learn a little bit about me</a>
+<div class="ilinks rise"><a class="ilink" href="about.html"><span class="swap">${ICON.star}${ICON.right}</span>learn a little bit about me (experience)</a>
 ${SOCIAL.map(social).join('\n')}
 ${email('jace.roman@temple.edu')}
 ${email('jace@qevora.dev')}</div>
