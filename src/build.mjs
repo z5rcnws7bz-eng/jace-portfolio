@@ -20,6 +20,7 @@ const ICON = {
   github: I('<path d="M12 2a10 10 0 0 0-3.160 19.490c.5.090.68-.220.68-.480v-1.700c-2.780.6-3.370-1.340-3.370-1.340-.450-1.160-1.110-1.470-1.110-1.470-.910-.620.070-.610.070-.610 1 .070 1.530 1.030 1.530 1.030.890 1.530 2.340 1.090 2.910.830.090-.650.350-1.090.630-1.340-2.220-.250-4.560-1.110-4.560-4.940 0-1.090.390-1.980 1.030-2.680-.1-.250-.450-1.270.1-2.650 0 0 .840-.270 2.750 1.020a9.560 9.560 0 0 1 5 0c1.910-1.290 2.750-1.020 2.750-1.020.550 1.380.200 2.400.100 2.650.640.700 1.030 1.590 1.030 2.680 0 3.840-2.340 4.690-4.570 4.930.360.310.680.920.680 1.850V21c0 .270.180.580.690.480A10 10 0 0 0 12 2Z"/>'),
   x: I('<path d="M17.700 3h3.300l-7.200 8.200L22.300 21h-6.600l-5.200-6.200L4.600 21H1.300l7.700-8.800L1 3h6.800l4.700 5.700L17.700 3Zm-1.200 16.100h1.800L6.900 4.800H4.900l11.600 14.300Z"/>'),
   scholar: I('<path d="M12 3 1 10l11 7 9-5.730V18h2v-8L12 3ZM5 14.500V18c0 1.700 3.100 3.500 7 3.500s7-1.800 7-3.500v-3.500l-7 4.500-7-4.500Z"/>'),
+  paper: I('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>', LINE),
   mail: I('<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m4 7 8 6 8-6"/>', LINE),
   arrow: I('<path d="M7 17 17 7M9 7h8v8"/>', LINE),
   right: I('<path d="M5 12h14M13 6l6 6-6 6"/>', LINE),
@@ -32,6 +33,7 @@ const SOCIAL = [
   ['github.com/z5rcnws7bz-eng', 'https://github.com/z5rcnws7bz-eng', 'github'],
   ['x.com/Aceennw', 'https://x.com/Aceennw', 'x'],
   ['google scholar', 'https://scholar.google.com/citations?user=FJ5T8KwAAAAJ', 'scholar'],
+  ['zenodo', 'https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Roman%2C%20Jace%20E.%22&amp;l=list&amp;p=1&amp;s=10&amp;sort=bestmatch', 'paper'],
 ];
 const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '';
 const social = ([label, url, icon]) => `<a class="ilink" href="${url}"${ext(url)}><span class="swap">${ICON[icon]}${ICON.arrow}</span><span class="label">${label}</span></a>`;
