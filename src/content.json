@@ -73,8 +73,8 @@
       "art": {
         "type": "fan",
         "imgs": [
-          "assets/qevora-studio/reader.webp",
-          "assets/qevora-studio/thread.webp",
+          "assets/qevora-studio/check.webp",
+          "assets/qevora-studio/home.webp",
           "assets/qevora-studio/notebook.webp"
         ]
       },
@@ -107,22 +107,22 @@
       ],
       "images": [
         {
-          "src": "assets/qevora-studio/thread.webp",
-          "alt": "qevora Studio research thread with sources and an agent answer",
-          "w": 1600,
-          "h": 1025
-        },
-        {
           "src": "assets/qevora-studio/notebook.webp",
-          "alt": "qevora Studio notebook running Python with an inline plot",
-          "w": 1600,
-          "h": 1025
+          "alt": "qevora Studio notebook with Python code, a data table, a live plot and a variables panel",
+          "w": 1800,
+          "h": 1153
         },
         {
-          "src": "assets/qevora-studio/reader.webp",
-          "alt": "qevora Studio source reader showing an extracted paper",
-          "w": 1600,
-          "h": 1025
+          "src": "assets/qevora-studio/home.webp",
+          "alt": "qevora Studio start screen asking what to figure out, with the research tools in the sidebar",
+          "w": 1800,
+          "h": 1153
+        },
+        {
+          "src": "assets/qevora-studio/check.webp",
+          "alt": "qevora Studio manuscript check listing what to review before submitting a paper",
+          "w": 1800,
+          "h": 1153
         }
       ],
       "featured": true,
