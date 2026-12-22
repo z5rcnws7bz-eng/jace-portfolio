@@ -95,7 +95,7 @@ page({
 <section class="intro">
 <header class="top rise"><div><h1>Hi, I’m Jace</h1><p class="role">Software Engineer &amp; Researcher</p><p class="role study">Health Professions Major , Applied Ai Minor @TempleUni</p></div></header>
 <p class="rise">Research, code, row. Repeat.</p>
-<p class="rise">I’m the founder of <a class="brand" href="https://qevora.dev/about/"><img src="assets/qevora.svg" alt="">qevora</a> and a student at Temple University in Philadelphia.</p>
+<p class="rise">I’m the founder of <a class="brand" href="https://qevora.dev/about/"><img src="assets/qevora.svg" alt="">qevora</a> and previous intern at both <a class="brand" href="https://www.seas.upenn.edu" target="_blank" rel="noopener"><img src="assets/icons/upenn.png" alt="">UPenn Engineering</a> and <a class="brand" href="https://www.templehealth.org" target="_blank" rel="noopener"><img src="assets/icons/templehealth.png" alt="">Temple Hospital</a>.</p>
 <p class="rise">I’m looking for software engineering internships and entry-level roles, plus health care shadowing in any specialty, including administration.</p>
 <div class="ilinks rise"><a class="ilink" href="about.html"><span class="swap">${ICON.star}${ICON.right}</span>learn a little bit about me (experience)</a>
 ${SOCIAL.map(social).join('\n')}
