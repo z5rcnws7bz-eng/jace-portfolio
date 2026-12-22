@@ -99,7 +99,8 @@ page({
 <p class="rise">I’m looking for software engineering internships and entry-level roles, plus health care shadowing in any specialty, including administration.</p>
 <div class="ilinks rise"><a class="ilink" href="about.html"><span class="swap">${ICON.star}${ICON.right}</span>learn a little bit about me</a>
 ${SOCIAL.map(social).join('\n')}
-${email('jace.roman@temple.edu')}</div>
+${email('jace.roman@temple.edu')}
+${email('jace@qevora.dev')}</div>
 </section>
 <section class="wrap index" aria-labelledby="index-title">
 <div class="bar rise"><h2 id="index-title">Index</h2><div class="tabs" role="group" aria-label="Filter the index"><button type="button" data-tab="featured" aria-pressed="true">Featured</button><button type="button" data-tab="projects" aria-pressed="false">Projects</button><button type="button" data-tab="research" aria-pressed="false">Research</button><span class="underline" aria-hidden="true"></span></div></div>
