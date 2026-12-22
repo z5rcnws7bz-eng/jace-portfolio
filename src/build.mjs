@@ -37,8 +37,6 @@ const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '';
 const social = ([label, url, icon]) => `<a class="ilink" href="${url}"${ext(url)}><span class="swap">${ICON[icon]}${ICON.arrow}</span><span class="label">${label}</span></a>`;
 const email = a => `<button class="ilink" type="button" data-copy="${a}"><span class="swap">${ICON.mail}${ICON.copy}</span><span class="copy-label">${a}</span></button>`;
 
-const toggle = `<button id="theme" class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="dot"></span><span class="dot"></span><span class="thumb"></span></button>`;
-
 function page({ path, title, desc, body, cls = '', schema = '' }) {
   const up = path.includes('/') ? '../' : '';
   const canonical = SITE + (path === 'index.html' ? '' : path);
@@ -57,7 +55,7 @@ function page({ path, title, desc, body, cls = '', schema = '' }) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
 <meta name="theme-color" content="#f3f6fe">
-${schema}<script>(()=>{let t;try{t=localStorage.theme}catch{}if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark');document.documentElement.classList.add('js')${path === 'index.html' ? ";const to={'#work':'about.html#experience','#contact':'about.html#contact','#about':'about.html'}[location.hash];if(to)location.replace(to)" : ''}})()</script>
+${schema}<script>(()=>{document.documentElement.classList.add('js')${path === 'index.html' ? ";const to={'#work':'about.html#experience','#contact':'about.html#contact','#about':'about.html'}[location.hash];if(to)location.replace(to)" : ''}})()</script>
 <link rel="icon" type="image/png" sizes="32x32" href="${up}favicon-32x32.png">
 <link rel="icon" type="image/png" href="${up}favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="${up}apple-touch-icon.png">
@@ -95,7 +93,7 @@ page({
   schema: `<script type="application/ld+json">\n${read('src/schema.json')}</script>\n`,
   body: `<main>
 <section class="intro">
-<header class="top rise"><div><h1>Hi, I’m Jace</h1><p class="role">Software Engineer &amp; Researcher</p></div>${toggle}</header>
+<header class="top rise"><div><h1>Hi, I’m Jace</h1><p class="role">Software Engineer &amp; Researcher</p></div></header>
 <p class="rise">Research, code, row. Repeat.</p>
 <p class="rise">I’m the founder of <a class="brand" href="https://qevora.dev/about/"><img src="assets/qevora.svg" alt="">qevora</a> and a student at Temple University in Philadelphia.</p>
 <p class="rise">I’m looking for software engineering internships and entry-level roles, plus health care shadowing in any specialty, including administration.</p>
@@ -122,7 +120,7 @@ items.forEach((i, n) => {
     path: `projects/${i.slug}.html`, title: `${name(i)} · Jace E. Roman`, desc: strip(i.paras[0]).slice(0, 180).replace(/\s\S*$/, '…'), cls: 'detail',
     body: `<main>
 <section class="intro">
-<header class="top rise"><a class="back" href="index.html#${paper ? 'research' : 'projects'}">${ICON.left}Index</a>${toggle}</header>
+<header class="top rise"><a class="back" href="index.html#${paper ? 'research' : 'projects'}">${ICON.left}Index</a></header>
 <h1 class="rise">${esc(i.title)}</h1>
 <p class="role rise">${i.tag}</p>
 ${i.paras.map(p => `<p class="rise">${p}</p>`).join('\n')}
@@ -141,7 +139,7 @@ page({
   path: 'about.html', title: 'About · Jace E. Roman', desc: DESC, cls: 'detail',
   body: `<main>
 <section class="intro">
-<header class="top rise"><a class="back" href="index.html">${ICON.left}Index</a>${toggle}</header>
+<header class="top rise"><a class="back" href="index.html">${ICON.left}Index</a></header>
 <h1 class="rise">A little bit about me</h1>
 <p class="role rise">Software engineer, computational researcher and rowing athlete</p>
 <p class="rise">I’m the founder of <a class="brand" href="https://qevora.dev/about/"><img src="assets/qevora.svg" alt="">qevora</a>, where I’m building qevora Studio, a native macOS research app that brings sources, AI agents, code and writing into one workspace.</p>

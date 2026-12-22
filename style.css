@@ -2,13 +2,9 @@
 @view-transition { navigation: auto; }
 
 :root {
-  --bg: #f3f6fe; --text: #182133; --muted: #5d6479; --accent: #2b49db; --card: #d9dce4; --rim: #aab1cc; --line: #182133; --hair: #d5dae8; --dot: #8a939f; --key: #f7f8fc;
+  --bg: #f3f6fe; --text: #182133; --muted: #5d6479; --accent: #2b49db; --card: #d9dce4; --rim: #aab1cc; --line: #182133; --hair: #d5dae8; --key: #f7f8fc;
   --out: cubic-bezier(.2, .8, .2, 1); --back: cubic-bezier(.3, 1.5, .5, 1);
-  color-scheme: light;
-}
-.dark {
-  --bg: #151929; --text: #eef1fb; --muted: #a4abc4; --accent: #8fa4ff; --card: #242a40; --rim: #4c5679; --line: #eef1fb; --hair: #2d3450; --dot: #6d7694; --key: #313955;
-  color-scheme: dark;
+  color-scheme: only light;
 }
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--bg); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -36,15 +32,6 @@ h1 { font-size: 18px; line-height: 1.4; }
 .role { line-height: 1.4; }
 .brand { white-space: nowrap; }
 .brand img { height: .95em; width: auto; vertical-align: -.1em; margin-right: .22em; }
-
-/* Theme switch: a ring that slides between two dots */
-.theme { position: relative; width: 50px; height: 44px; margin-top: 3px; }
-.theme .dot { position: absolute; top: 18px; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
-.theme .dot:nth-child(1) { left: 8px; } .theme .dot:nth-child(2) { left: 33px; }
-.theme .thumb { position: absolute; top: 10px; left: 0; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle, var(--bg) 4px, var(--text) 4.6px); transition: transform .45s var(--back); }
-.dark .theme .thumb { transform: translateX(25px); }
-.theme:hover .thumb { transform: translateX(3px); } .dark .theme:hover .thumb { transform: translateX(22px); }
-.theme:active .thumb { scale: .9; }
 
 /* Icon links */
 .ilinks { margin-top: 67px; display: flex; flex-direction: column; align-items: flex-start; }

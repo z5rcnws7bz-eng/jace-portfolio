@@ -1,16 +1,10 @@
-const root = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 $$('.rise').forEach((e, i) => e.style.setProperty('--d', Math.min(i, 12)));
 
-// ── Theme: follows the system until the visitor chooses ────────────────────
-const theme = $('#theme');
-function paint() { const d = root.classList.contains('dark'); theme.setAttribute('aria-checked', d); $('meta[name=theme-color]').content = d ? '#151929' : '#f3f6fe'; rays?.draw(); }
-theme.addEventListener('click', () => { root.classList.toggle('dark'); try { localStorage.theme = root.classList.contains('dark') ? 'dark' : 'light'; } catch {} paint(); });
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => { try { if (localStorage.theme) return; } catch {} root.classList.toggle('dark', e.matches); paint(); });
-
 // ── Light rays: colour depends on the angle from a point just above the page ─
 const FRAG = `precision highp float;
-uniform vec2 size; uniform float t, grow, dark;
+uniform vec2 size; uniform float t, grow;
 float hash(float n){ return fract(sin(n*127.1)*43758.5453); }
 float noise(float x){ float i=floor(x), f=fract(x); f=f*f*(3.-2.*f); return mix(hash(i),hash(i+1.),f); }
 vec3 hue(float a){ // a: -1 far left, 0 straight down, 1 far right
@@ -33,34 +27,32 @@ void main(){
   float spread = min(size.x*.53, 760.);
   vec2 q = abs(vec2(p.x/spread, p.y/252.)); float d = pow(pow(q.x,2.5)+pow(q.y,2.5), .4) / max(grow,.001);
   float glow = pow(1.-smoothstep(.0,1.,d), 1.15);
-  float alpha = clamp(glow*streak*1.15,0.,1.) * mix(1.,.62,dark) * grow;
+  float alpha = clamp(glow*streak*1.15,0.,1.) * grow;
   alpha += (hash(dot(gl_FragCoord.xy,vec2(.129,.782)))-.5)/255.;
   gl_FragColor = vec4(hue(w)*alpha, alpha);
 }`;
-const rays = (() => {
+(() => {
   const box = $('.rays'), c = $('canvas', box), gl = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
-  if (!gl) { box.classList.add('flat'); return null; }
+  if (!gl) { box.classList.add('flat'); return; }
   const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const p = gl.createProgram(); gl.attachShader(p, make(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(p, make(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { box.classList.add('flat'); return null; }
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { box.classList.add('flat'); return; }
   gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const u = Object.fromEntries(['size', 't', 'grow', 'dark'].map(n => [n, gl.getUniformLocation(p, n)]));
+  const u = Object.fromEntries(['size', 't', 'grow'].map(n => [n, gl.getUniformLocation(p, n)]));
   let seen; try { seen = sessionStorage.rays; sessionStorage.rays = 1; } catch {}
   const start = performance.now(), span = seen ? 500 : 1800; let on = true, last = 0, raf = 0;
   function draw(now = performance.now()) {
     // One canvas pixel per CSS pixel is plenty: there is no detail finer than that in the glow.
     const w = c.clientWidth, h = c.clientHeight; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; gl.viewport(0, 0, w, h); }
     const k = Math.min(1, (now - start) / span);
-    gl.uniform2f(u.size, w, h); gl.uniform1f(u.t, still.matches ? 0 : now / 1000); gl.uniform1f(u.grow, still.matches ? 1 : 1 - (1 - k) ** 3); gl.uniform1f(u.dark, root.classList.contains('dark') ? 1 : 0);
+    gl.uniform2f(u.size, w, h); gl.uniform1f(u.t, still.matches ? 0 : now / 1000); gl.uniform1f(u.grow, still.matches ? 1 : 1 - (1 - k) ** 3);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function loop(now) { raf = 0; if (!on || document.hidden || still.matches) return; if (now - last > 30) { last = now; draw(now); } raf = requestAnimationFrame(loop); }
   const go = () => { draw(); if (!raf) raf = requestAnimationFrame(loop); };
   new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) go(); }).observe(box);
   addEventListener('resize', () => draw()); document.addEventListener('visibilitychange', go); still.addEventListener('change', go); go();
-  return { draw };
 })();
-paint();
 
 // ── Index: tabs filter the cards, which are laid out in two columns ─────────
 const feed = $('#feed');
