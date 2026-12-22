@@ -30,6 +30,7 @@ main, .foot { position: relative; z-index: 1; }
 .intro .top + p { margin-top: 0; }
 h1 { font-size: 18px; line-height: 1.4; }
 .role { line-height: 1.4; }
+.study { margin-bottom: -25px; white-space: nowrap; } /* sits in the gap, so nothing below moves */
 .brand { white-space: nowrap; }
 .brand img { height: .95em; width: auto; vertical-align: -.1em; margin-right: .22em; }
 
@@ -142,6 +143,7 @@ h1 { font-size: 18px; line-height: 1.4; }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 
 @media (max-width: 640px) {
+  .study { margin-bottom: 0; white-space: normal; text-wrap: balance; }
   .wrap { padding-inline: 20px; } .intro { padding-top: 72px; } .top { margin-bottom: 48px; } .ilinks { margin-top: 48px; } .index { padding-top: 120px; }
   .bar { margin-bottom: 28px; } .bar h2 { display: none; }
   #feed { grid-template-columns: 1fr; } .shots { gap: 14px; } .shots.wide { grid-template-columns: 1fr; } .detail h1 { font-size: 24px; } .cap { font-size: 18px; }
