@@ -1,58 +1,118 @@
-// ── Section tab switching ───────────────────────────────────────────────
-const navLinks = document.querySelectorAll('.nav-link');
-const sections = document.querySelectorAll('.section');
-const sectionOrder = ['about', 'projects', 'work', 'research', 'contact'];
+const root = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+$$('.rise').forEach((e, i) => e.style.setProperty('--d', Math.min(i, 12)));
 
-let currentIndex = 0;
+// ── Theme: follows the system until the visitor chooses ────────────────────
+const theme = $('#theme');
+function paint() { const d = root.classList.contains('dark'); theme.setAttribute('aria-checked', d); $('meta[name=theme-color]').content = d ? '#151929' : '#f3f6fe'; rays?.draw(); }
+theme.addEventListener('click', () => { root.classList.toggle('dark'); try { localStorage.theme = root.classList.contains('dark') ? 'dark' : 'light'; } catch {} paint(); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => { try { if (localStorage.theme) return; } catch {} root.classList.toggle('dark', e.matches); paint(); });
 
-function showSection(id) {
-  sections.forEach(s => s.classList.add('hidden'));
-  navLinks.forEach(l => l.classList.remove('active'));
+// ── Light rays: colour depends on the angle from a point just above the page ─
+const FRAG = `precision highp float;
+uniform vec2 size; uniform float t, grow, dark;
+float hash(float n){ return fract(sin(n*127.1)*43758.5453); }
+float noise(float x){ float i=floor(x), f=fract(x); f=f*f*(3.-2.*f); return mix(hash(i),hash(i+1.),f); }
+vec3 hue(float a){ // a: -1 far left, 0 straight down, 1 far right
+  vec3 c = vec3(.95,.91,.70);
+  c = mix(c, vec3(.66,.87,.58), smoothstep(-.95,-.74,a));
+  c = mix(c, vec3(.29,.80,.97), smoothstep(-.74,-.55,a));
+  c = mix(c, vec3(.52,.70,1.0), smoothstep(-.52,-.32,a));
+  c = mix(c, vec3(.90,.50,1.0), smoothstep(-.30,-.13,a));
+  c = mix(c, vec3(1.0,.57,.50), smoothstep(-.07,.09,a));
+  c = mix(c, vec3(.91,.68,.25), smoothstep(.14,.33,a));
+  c = mix(c, vec3(.55,.83,.55), smoothstep(.36,.54,a));
+  c = mix(c, vec3(.42,.83,.95), smoothstep(.54,.70,a));
+  return mix(c, vec3(.66,.80,1.0), smoothstep(.72,.95,a));
+}
+void main(){
+  vec2 p = vec2(gl_FragCoord.x - size.x*.5, size.y - gl_FragCoord.y + 26.);
+  float a = atan(p.x, p.y) / 1.5708;
+  float w = a + (noise(a*3.+t*.10)-.5)*.10;
+  float streak = .74 + .28*noise(a*9.+t*.16) + .10*(noise(a*22.-t*.12)-.5);
+  float spread = min(size.x*.53, 760.);
+  vec2 q = abs(vec2(p.x/spread, p.y/252.)); float d = pow(pow(q.x,2.5)+pow(q.y,2.5), .4) / max(grow,.001);
+  float glow = pow(1.-smoothstep(.0,1.,d), 1.15);
+  float alpha = clamp(glow*streak*1.15,0.,1.) * mix(1.,.62,dark) * grow;
+  alpha += (hash(dot(gl_FragCoord.xy,vec2(.129,.782)))-.5)/255.;
+  gl_FragColor = vec4(hue(w)*alpha, alpha);
+}`;
+const rays = (() => {
+  const box = $('.rays'), c = $('canvas', box), gl = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+  if (!gl) { box.classList.add('flat'); return null; }
+  const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const p = gl.createProgram(); gl.attachShader(p, make(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(p, make(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { box.classList.add('flat'); return null; }
+  gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const u = Object.fromEntries(['size', 't', 'grow', 'dark'].map(n => [n, gl.getUniformLocation(p, n)]));
+  let seen; try { seen = sessionStorage.rays; sessionStorage.rays = 1; } catch {}
+  const start = performance.now(), span = seen ? 500 : 1800; let on = true, last = 0, raf = 0;
+  function draw(now = performance.now()) {
+    // One canvas pixel per CSS pixel is plenty: there is no detail finer than that in the glow.
+    const w = c.clientWidth, h = c.clientHeight; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; gl.viewport(0, 0, w, h); }
+    const k = Math.min(1, (now - start) / span);
+    gl.uniform2f(u.size, w, h); gl.uniform1f(u.t, still.matches ? 0 : now / 1000); gl.uniform1f(u.grow, still.matches ? 1 : 1 - (1 - k) ** 3); gl.uniform1f(u.dark, root.classList.contains('dark') ? 1 : 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  function loop(now) { raf = 0; if (!on || document.hidden || still.matches) return; if (now - last > 30) { last = now; draw(now); } raf = requestAnimationFrame(loop); }
+  const go = () => { draw(); if (!raf) raf = requestAnimationFrame(loop); };
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) go(); }).observe(box);
+  addEventListener('resize', () => draw()); document.addEventListener('visibilitychange', go); still.addEventListener('change', go); go();
+  return { draw };
+})();
+paint();
 
-  const target = document.getElementById(id);
-  if (target) target.classList.remove('hidden');
-
-  const activeLink = document.querySelector(`.nav-link[href="#${id}"]`);
-  if (activeLink) activeLink.classList.add('active');
-
-  currentIndex = sectionOrder.indexOf(id);
+// ── Index: tabs filter the cards, which are laid out in two columns ─────────
+const feed = $('#feed');
+if (feed) {
+  const cards = $$('.card', feed), tabs = $$('[data-tab]'), line = $('.underline'), narrow = matchMedia('(max-width: 640px)');
+  const cols = [0, 1].map(() => Object.assign(document.createElement('div'), { className: 'col' }));
+  const show = { featured: c => 'featured' in c.dataset, projects: c => c.dataset.kind === 'project', research: c => c.dataset.kind === 'research' };
+  let tab = 'featured';
+  function lay(animate) {
+    const list = cards.filter(show[tab]), tall = [0, 0], use = narrow.matches ? 1 : 2;
+    cols.forEach(c => c.replaceChildren());
+    list.forEach((card, n) => {
+      const [w, h] = $('.art', card).style.aspectRatio.split('/').map(Number), k = use === 1 || tall[0] <= tall[1] ? 0 : 1;
+      tall[k] += h / w; card.style.setProperty('--n', n); card.classList.toggle('in', !!animate); cols[k].append(card);
+    });
+    feed.classList.add('cols'); feed.replaceChildren(...cols.slice(0, use));
+  }
+  function under() { const b = tabs.find(b => b.dataset.tab === tab); line.style.transform = `translateX(${b.offsetLeft}px) scaleX(${b.offsetWidth})`; }
+  function pick(name, animate = true) { tab = name; tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab)); under(); lay(animate); }
+  const fromHash = () => show[location.hash.slice(1)] ? location.hash.slice(1) : null;
+  tabs.forEach(b => b.addEventListener('click', () => { if (b.dataset.tab === tab) return; pick(b.dataset.tab); history.replaceState(null, '', tab === 'featured' ? location.pathname + location.search : '#' + tab); }));
+  $('.tabs').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const n = tabs[(tabs.indexOf(document.activeElement) + d + tabs.length) % tabs.length]; n.focus(); n.click(); });
+  addEventListener('hashchange', () => { const t = fromHash(); if (t && t !== tab) pick(t); });
+  narrow.addEventListener('change', () => { lay(); under(); }); addEventListener('resize', under); document.fonts?.ready.then(under);
+  pick(fromHash() || 'featured', false);
+  if (fromHash()) { // jump to the bar; once more after loading, in case late styles or fonts moved it
+    const sec = $('.index'), jump = () => { scrollTo({ top: sec.offsetTop + parseFloat(getComputedStyle(sec).paddingTop) - 32, behavior: 'instant' }); at = scrollY; }; let at;
+    jump(); addEventListener('load', () => { if (Math.abs(scrollY - at) < 2) jump(); }, { once: true });
+  }
 }
 
-navLinks.forEach(link => {
-  link.addEventListener('click', e => {
-    e.preventDefault();
-    const id = link.getAttribute('href').replace('#', '');
-    showSection(id);
-  });
-});
+// ── Copy an email address ──────────────────────────────────────────────────
+$$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  const label = $('.copy-label', b), a = b.dataset.copy;
+  try { await navigator.clipboard.writeText(a); label.textContent = 'copied'; label.setAttribute('role', 'status'); setTimeout(() => { label.textContent = a; }, 1400); } catch { location.href = 'mailto:' + a; }
+}));
 
-// ── Arrow navigation (← ✦ →) ─────────────────────────────────────────────
-document.getElementById('prev-btn').addEventListener('click', () => {
-  const prev = (currentIndex - 1 + sectionOrder.length) % sectionOrder.length;
-  showSection(sectionOrder[prev]);
-});
-
-document.getElementById('next-btn').addEventListener('click', () => {
-  const next = (currentIndex + 1) % sectionOrder.length;
-  showSection(sectionOrder[next]);
-});
-
-// ── Keyboard arrow navigation ─────────────────────────────────────────────
-document.addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight') document.getElementById('next-btn').click();
-  if (e.key === 'ArrowLeft')  document.getElementById('prev-btn').click();
-});
-
-// ── Research heading counts its own entries ───────────────────────────────
-// Each research entry starts with a bold title line (<p><strong>…</strong></p>),
-// so adding or removing an entry in index.html updates the number automatically.
-function updateResearchCount() {
-  const label = document.getElementById('research-label');
-  if (!label) return;
-  const count = document.querySelectorAll('#research .recently-box > p:not(.sub) > strong').length;
-  label.textContent = `research-items (${count})`;
+// ── Zoom: click a screenshot, arrows move, Escape closes ───────────────────
+const shots = $$('[data-zoom]');
+if (shots.length && window.HTMLDialogElement) {
+  const box = document.createElement('dialog'); box.className = 'zoom'; box.setAttribute('aria-label', 'Image viewer');
+  box.innerHTML = '<img alt=""><button class="prev" type="button" aria-label="Previous image">‹</button><button class="next" type="button" aria-label="Next image">›</button><button class="close" type="button" aria-label="Close">×</button>';
+  document.body.append(box); const img = $('img', box); let at = 0;
+  if (shots.length < 2) $$('.prev,.next', box).forEach(b => b.remove());
+  const set = i => { at = (i + shots.length) % shots.length; const s = $('img', shots[at]); img.src = shots[at].href; img.alt = s.alt; };
+  const from = () => { // where the thumbnail is, relative to the enlarged image
+    const a = shots[at].getBoundingClientRect(), b = img.getBoundingClientRect(); return b.width ? `translate(${a.x + a.width / 2 - b.x - b.width / 2}px, ${a.y + a.height / 2 - b.y - b.height / 2}px) scale(${a.width / b.width})` : 'scale(.9)';
+  };
+  const move = back => still.matches ? null : img.animate([{ transform: from() }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)', direction: back ? 'reverse' : 'normal' });
+  const close = async () => { try { await move(true)?.finished; } catch {} box.close(); shots[at].focus({ preventScroll: true }); };
+  shots.forEach((s, i) => s.addEventListener('click', async e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); set(i); box.showModal(); try { await img.decode(); } catch {} move(); }));
+  box.addEventListener('click', e => { if (e.target.closest('.prev')) set(at - 1); else if (e.target.closest('.next')) set(at + 1); else close(); });
+  box.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  box.addEventListener('keydown', e => { if (e.key === 'ArrowRight') set(at + 1); if (e.key === 'ArrowLeft') set(at - 1); });
 }
-updateResearchCount();
-
-// ── Start on about ────────────────────────────────────────────────────────
-showSection('about');

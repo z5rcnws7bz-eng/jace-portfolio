@@ -1,0 +1,752 @@
+{
+  "items": [
+    {
+      "slug": "bei-go",
+      "title": "BEI Go",
+      "kind": "project",
+      "tag": "iOS",
+      "art": {
+        "type": "phone",
+        "img": "assets/cards/bei-go-screen.webp"
+      },
+      "paras": [
+        "Designed and developed a native iOS app for Temple University’s Brain Exercise Initiative (BEI) that brings the chapter’s in-person activities for older adults to a self-guided mobile experience. It offers arithmetic, timed read-aloud exercises, Memory Match, and Word Scramble, with on-device progress tracking and hands-free Siri shortcuts. A custom SwiftUI design system uses large type, high-contrast controls, large touch targets, and VoiceOver labels.",
+        "Built a facilitator dashboard that summarizes accuracy, response times, and session activity, with optional on-device logging and CSV export."
+      ],
+      "stack": [
+        "Swift",
+        "SwiftUI",
+        "iOS Development",
+        "Xcode",
+        "Accessibility (VoiceOver, Dynamic Type)",
+        "Human-Centered Design",
+        "Design Systems",
+        "App Intents and Siri Shortcuts",
+        "On-Device Data Persistence (AppStorage, JSON)",
+        "Research Event Logging",
+        "CSV Export",
+        "iOS Simulator Testing",
+        "App Icon &amp; Asset Design"
+      ],
+      "links": [],
+      "images": [
+        {
+          "src": "assets/cards/bei-go-home.webp",
+          "alt": "BEI Go Home screen",
+          "w": 758,
+          "h": 1549
+        },
+        {
+          "src": "assets/cards/bei-go-memory-match.webp",
+          "alt": "BEI Go Memory Match",
+          "w": 758,
+          "h": 1549
+        },
+        {
+          "src": "assets/cards/bei-go-word-scramble.webp",
+          "alt": "BEI Go Word Scramble",
+          "w": 758,
+          "h": 1549
+        },
+        {
+          "src": "assets/cards/bei-go-research-dashboard.webp",
+          "alt": "BEI Go Research dashboard",
+          "w": 758,
+          "h": 1549
+        },
+        {
+          "src": "assets/cards/bei-go-about.webp",
+          "alt": "BEI Go About and Siri commands",
+          "w": 758,
+          "h": 1549
+        }
+      ],
+      "featured": true,
+      "pin": true,
+      "aspect": "1 / 1"
+    },
+    {
+      "slug": "qevora-studio",
+      "title": "qevora Studio",
+      "kind": "project",
+      "tag": "macOS",
+      "art": {
+        "type": "fan",
+        "imgs": [
+          "assets/qevora-studio/reader.webp",
+          "assets/qevora-studio/thread.webp",
+          "assets/qevora-studio/notebook.webp"
+        ]
+      },
+      "paras": [
+        "Designed and developed a native macOS research studio for <a href=\"https://qevora.dev\" target=\"_blank\" rel=\"noopener\">qevora</a> that brings sources, AI agents, computation, and academic writing into one workspace. Any agent plugs in — Claude, GPT, Gemini, local models, or command-line agents — with API keys held in the macOS Keychain and requests sent only to the provider they belong to.",
+        "Built a document reader that extracts text from PDFs and scanned pages on-device with Apple Vision OCR, a persistent Python notebook with inline plots and a live variables panel, a literature table that extracts methods and findings across a library, and Crossref-verified citations in APA, IEEE, Vancouver, MLA, and BibTeX.",
+        "Hardened agent-run and notebook code inside a macOS sandbox that permits writes only within the project folder, defending against prompt injection carried in untrusted documents."
+      ],
+      "stack": [
+        "Swift",
+        "SwiftUI",
+        "macOS Development",
+        "Applied AI / LLM Integration",
+        "Streaming APIs (SSE)",
+        "OAuth 2.0 with PKCE",
+        "Keychain Services",
+        "PDFKit &amp; Apple Vision OCR",
+        "Python Kernel Architecture",
+        "matplotlib",
+        "Application Sandboxing",
+        "Crossref API",
+        "Concurrency (Swift 6)",
+        "Product &amp; Brand Design"
+      ],
+      "links": [
+        [
+          "qevora.dev",
+          "https://qevora.dev"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/qevora-studio/thread.webp",
+          "alt": "qevora Studio research thread with sources and an agent answer",
+          "w": 1600,
+          "h": 1025
+        },
+        {
+          "src": "assets/qevora-studio/notebook.webp",
+          "alt": "qevora Studio notebook running Python with an inline plot",
+          "w": 1600,
+          "h": 1025
+        },
+        {
+          "src": "assets/qevora-studio/reader.webp",
+          "alt": "qevora Studio source reader showing an extracted paper",
+          "w": 1600,
+          "h": 1025
+        }
+      ],
+      "featured": true,
+      "aspect": "4 / 3"
+    },
+    {
+      "slug": "aegis",
+      "title": "AEGIS: Wartime Reliability and Assurance of Autonomous AI Agents Under Incomplete, Contradictory, and Time-Varying Operational Data",
+      "short": "AEGIS",
+      "kind": "research",
+      "tag": "AI agents",
+      "art": {
+        "type": "sheets",
+        "imgs": [
+          "assets/research/aegis-wartime-ai-reliability/3.webp?v=b4142a01eeff",
+          "assets/research/aegis-wartime-ai-reliability/2.webp?v=b4142a01eeff",
+          "assets/research/aegis-wartime-ai-reliability/1.webp?v=b4142a01eeff"
+        ]
+      },
+      "paras": [
+        "AEGIS (Adaptive Evidence-Grounded Intelligence Systems) tests how AI agents verify incomplete, conflicting, or changing records. Across 200 held-out synthetic, noncombat scenarios, structured evidence raised overall correctness from 40.5% to 67.0%."
+      ],
+      "stack": [
+        "AI Agent Evaluation",
+        "Evidence Provenance",
+        "Selective Abstention"
+      ],
+      "links": [
+        [
+          "Research code",
+          "https://github.com/z5rcnws7bz-eng/aegis"
+        ],
+        [
+          "Preprint (Zenodo DOI)",
+          "https://doi.org/10.5281/zenodo.25221454"
+        ],
+        [
+          "qevora.defense",
+          "https://qevora.dev/defense/#project"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/research/aegis-wartime-ai-reliability/1.webp?v=b4142a01eeff",
+          "alt": "AEGIS preprint, page 1 of 10",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/aegis-wartime-ai-reliability/2.webp?v=b4142a01eeff",
+          "alt": "AEGIS preprint, page 2 of 10",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/aegis-wartime-ai-reliability/3.webp?v=b4142a01eeff",
+          "alt": "AEGIS preprint, page 3 of 10",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/aegis-wartime-ai-reliability/4.webp?v=b4142a01eeff",
+          "alt": "AEGIS preprint, page 4 of 10",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/aegis-wartime-ai-reliability/5.webp?v=b4142a01eeff",
+          "alt": "AEGIS preprint, page 5 of 10",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/aegis-wartime-ai-reliability/6.webp?v=b4142a01eeff",
+          "alt": "AEGIS preprint, page 6 of 10",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/aegis-wartime-ai-reliability/7.webp?v=b4142a01eeff",
+          "alt": "AEGIS preprint, page 7 of 10",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/aegis-wartime-ai-reliability/8.webp?v=b4142a01eeff",
+          "alt": "AEGIS preprint, page 8 of 10",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/aegis-wartime-ai-reliability/9.webp?v=b4142a01eeff",
+          "alt": "AEGIS preprint, page 9 of 10",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/aegis-wartime-ai-reliability/10.webp?v=b4142a01eeff",
+          "alt": "AEGIS preprint, page 10 of 10",
+          "w": 1120,
+          "h": 1450
+        }
+      ],
+      "pdf": "assets/research/aegis-wartime-ai-reliability.pdf?v=b4142a01eeff",
+      "featured": true,
+      "aspect": "1 / 1"
+    },
+    {
+      "slug": "qevora-sentinel",
+      "title": "qevora Sentinel",
+      "kind": "project",
+      "tag": "React",
+      "art": {
+        "type": "window",
+        "img": "assets/qevora-sentinel/workspace.webp"
+      },
+      "paras": [
+        "Built a campus safety workspace that brings a 3D LiDAR map, public incident records, and labeled simulations into one view for incident review and shift briefings.",
+        "Designed an evidence inspector that shows where a report came from and the confidence in the evidence. Built a SQLite-backed API for case reviews, role-based approvals, audit logging, and digitally signed reports."
+      ],
+      "stack": [
+        "React",
+        "TypeScript",
+        "MapLibre GL",
+        "deck.gl",
+        "Node.js",
+        "SQLite"
+      ],
+      "links": [],
+      "images": [
+        {
+          "src": "assets/qevora-sentinel/workspace.webp",
+          "alt": "Sentinel 3D LiDAR campus map with the event timeline and simulated event inbox",
+          "w": 1600,
+          "h": 1000
+        },
+        {
+          "src": "assets/qevora-sentinel/evidence-inspector.webp",
+          "alt": "Sentinel inspector showing the source, confidence, and review status of a simulated equipment event",
+          "w": 1600,
+          "h": 1000
+        }
+      ],
+      "featured": true,
+      "aspect": "4 / 3"
+    },
+    {
+      "slug": "owltek",
+      "title": "OwlTek: Bell Tower Blackout",
+      "kind": "project",
+      "tag": "Hackathon",
+      "art": {
+        "type": "cover",
+        "img": "assets/cards/owltek.jpg"
+      },
+      "paras": [
+        "Architected and developed a real-time multiplayer 8-bit social deduction and campus restoration game for the OpenAI Hackathon, featuring low-latency WebSocket synchronization, multi-room top-down spatial navigation across authentic Temple University landmarks, an event-driven sabotage and emergency voting engine, spectator ghost states, interactive engineering minigames, and autonomous AI bots for solo and cross-device testing."
+      ],
+      "stack": [
+        "Full-Stack Game Development",
+        "WebSockets (Socket.io)",
+        "React.js",
+        "Node.js",
+        "Distributed State Synchronization",
+        "Netlify Serverless Functions",
+        "Web Audio API",
+        "Event-Driven Architecture",
+        "Autonomous AI Simulation",
+        "Custom Pixel Art Engine",
+        "Responsive Cross-Device Design"
+      ],
+      "links": [
+        [
+          "Play Bell Tower Blackout",
+          "https://owltektemple.netlify.app/"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/cards/owltek.jpg",
+          "alt": "OwlTek: Bell Tower Blackout start screen with a pixel-art campus map and owl customization panel",
+          "w": 1400,
+          "h": 1262
+        }
+      ],
+      "featured": true,
+      "aspect": "4 / 3"
+    },
+    {
+      "slug": "hemodyn-ai-v2",
+      "title": "HemoDyn-AI v2: Physics-Guided Residual Machine Learning Surrogates for 3D Hemodynamics in Constricted Arterial Geometries",
+      "short": "HemoDyn-AI v2",
+      "kind": "research",
+      "tag": "Preprint",
+      "art": {
+        "type": "poster",
+        "img": "assets/research/cfd-poster/1.webp"
+      },
+      "paras": [
+        "Used SimVascular to simulate blood flow through four 3D artery models with 0%, 30%, 50%, and 70% narrowing. On the held-out 50% geometry, the physics-guided model reduced axial velocity RMSE from 23.30 to 17.29 mm/s, a 25.8% reduction from the analytical baseline. The model missed localized reverse flow, and the 70% simulation was preliminary.",
+        "Presented at Temple University’s 2026 Science &amp; Technology Undergraduate Fall Research Symposium."
+      ],
+      "stack": [],
+      "links": [
+        [
+          "Read the preprint PDF",
+          "assets/research/hemodyn-ai-v2-preprint.pdf"
+        ],
+        [
+          "Zenodo record",
+          "https://zenodo.org/records/24612716"
+        ],
+        [
+          "Research code",
+          "https://github.com/z5rcnws7bz-eng/HemoDyn-Ai-v2"
+        ],
+        [
+          "Google Scholar",
+          "https://scholar.google.com/citations?user=FJ5T8KwAAAAJ"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/research/cfd-poster/1.webp",
+          "alt": "CFD poster, page 1 of 1",
+          "w": 1920,
+          "h": 1440
+        }
+      ],
+      "pdf": "assets/research/cfd-poster.pdf",
+      "featured": true,
+      "aspect": "4 / 3"
+    },
+    {
+      "slug": "philadelphia-bei",
+      "title": "Philadelphia BEI",
+      "kind": "project",
+      "tag": "Full stack",
+      "art": {
+        "type": "window",
+        "img": "assets/cards/philadelphia-bei.jpg"
+      },
+      "paras": [
+        "Designed and developed a full-stack web platform for <a href=\"https://www.instagram.com/bei.temple/\" target=\"_blank\" rel=\"noopener\">Temple University's Brain Exercise Initiative (BEI)</a>, featuring user authentication, role-based dashboards, volunteer management, event coordination, and database integration to streamline nonprofit operations."
+      ],
+      "stack": [
+        "Full-Stack Development",
+        "Supabase",
+        "PostgreSQL",
+        "User Authentication",
+        "Role-Based Access Control (RBAC)",
+        "Database Design",
+        "Vercel Deployment",
+        "Responsive Web Design"
+      ],
+      "links": [
+        [
+          "Open the site",
+          "https://temple-bei-v2.vercel.app/"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/cards/philadelphia-bei.jpg",
+          "alt": "Philadelphia BEI volunteer hub sign-in page",
+          "w": 1600,
+          "h": 752
+        }
+      ],
+      "featured": true,
+      "aspect": "4 / 3"
+    },
+    {
+      "slug": "clintox",
+      "title": "Reliability of Molecular Toxicity Prediction on ClinTox Across Curation, Chemical Splits, and Training Repeats",
+      "short": "ClinTox reliability",
+      "kind": "research",
+      "tag": "Drug discovery",
+      "art": {
+        "type": "sheets",
+        "imgs": [
+          "assets/research/clintox-reliability/3.webp?v=be479a423326",
+          "assets/research/clintox-reliability/2.webp?v=be479a423326",
+          "assets/research/clintox-reliability/1.webp?v=be479a423326"
+        ]
+      },
+      "paras": [
+        "Audited 1,484 ClinTox records and found 19 molecular structures with conflicting labels. Compared four models and measured how benchmark scores varied with data curation, scaffold splits, stereochemical encoding, and training repeats."
+      ],
+      "stack": [
+        "Python",
+        "RDKit",
+        "XGBoost",
+        "Graph Neural Networks",
+        "Data Curation",
+        "Scaffold Validation",
+        "Reproducibility"
+      ],
+      "links": [
+        [
+          "Research code",
+          "https://github.com/z5rcnws7bz-eng/Ai-Drug-Discovery-ClinTox"
+        ],
+        [
+          "qevora.drugdev",
+          "https://qevora.dev/drug-discovery/"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/research/clintox-reliability/1.webp?v=be479a423326",
+          "alt": "ClinTox research manuscript, page 1 of 11",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/clintox-reliability/2.webp?v=be479a423326",
+          "alt": "ClinTox research manuscript, page 2 of 11",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/clintox-reliability/3.webp?v=be479a423326",
+          "alt": "ClinTox research manuscript, page 3 of 11",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/clintox-reliability/4.webp?v=be479a423326",
+          "alt": "ClinTox research manuscript, page 4 of 11",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/clintox-reliability/5.webp?v=be479a423326",
+          "alt": "ClinTox research manuscript, page 5 of 11",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/clintox-reliability/6.webp?v=be479a423326",
+          "alt": "ClinTox research manuscript, page 6 of 11",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/clintox-reliability/7.webp?v=be479a423326",
+          "alt": "ClinTox research manuscript, page 7 of 11",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/clintox-reliability/8.webp?v=be479a423326",
+          "alt": "ClinTox research manuscript, page 8 of 11",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/clintox-reliability/9.webp?v=be479a423326",
+          "alt": "ClinTox research manuscript, page 9 of 11",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/clintox-reliability/10.webp?v=be479a423326",
+          "alt": "ClinTox research manuscript, page 10 of 11",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/clintox-reliability/11.webp?v=be479a423326",
+          "alt": "ClinTox research manuscript, page 11 of 11",
+          "w": 1120,
+          "h": 1450
+        }
+      ],
+      "pdf": "assets/research/clintox-reliability.pdf?v=be479a423326",
+      "featured": true,
+      "aspect": "1 / 1"
+    },
+    {
+      "slug": "hemodyn-ai",
+      "title": "HemoDyn-AI",
+      "kind": "project",
+      "tag": "Python",
+      "art": {
+        "type": "figure",
+        "img": "assets/cards/hemodyn-wall-shear.jpg"
+      },
+      "paras": [
+        "Developed a computational cardiovascular hemodynamics research framework integrating computational fluid dynamics (CFD), 3D vascular modeling, and machine learning to simulate blood flow, analyze wall shear stress, and investigate vascular stenosis."
+      ],
+      "stack": [
+        "Python",
+        "SimVascular",
+        "Computational Fluid Dynamics (CFD)",
+        "Finite Element Analysis",
+        "MPI",
+        "Scientific Computing",
+        "3D Vascular Modeling",
+        "Physics-Guided Machine Learning"
+      ],
+      "links": [
+        [
+          "Research code",
+          "https://github.com/z5rcnws7bz-eng/HemoDyn-Ai-v2/blob/main/README.md"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/cards/hemodyn-wall-shear.jpg",
+          "alt": "Wall shear stress on four simulated arteries with 0%, 30%, 50% and 70% narrowing; the 70% case is preliminary",
+          "w": 1600,
+          "h": 800
+        },
+        {
+          "src": "assets/cards/hemodyn-velocity.jpg",
+          "alt": "Velocity fields through the four simulated arteries",
+          "w": 1600,
+          "h": 1080
+        }
+      ],
+      "aspect": "4 / 3"
+    },
+    {
+      "slug": "wearable-adapter",
+      "title": "Custom wearable adapter",
+      "kind": "project",
+      "tag": "CAD",
+      "art": {
+        "type": "cover",
+        "img": "assets/cards/adapter-3.jpg"
+      },
+      "paras": [
+        "Customized open-source 3D CAD models from GitHub to develop wearable strap adapters addressing compatibility limitations between Amazfit Helio and WHOOP-style band hardware. Modified adapter geometry, bezel dimensions, and mechanical interfaces to accommodate alternative strap configurations. Collaborated with Temple University 3D-printing engineers to translate customized digital designs into multiple physical prototypes through an iterative design and fabrication process."
+      ],
+      "stack": [
+        "Computer-Aided Design (CAD)",
+        "3D Modeling",
+        "Geometric Modification",
+        "Mechanical Interface Design",
+        "Additive Manufacturing",
+        "Rapid Prototyping",
+        "Open-Source Hardware",
+        "Wearable Technology",
+        "Engineering Collaboration"
+      ],
+      "links": [
+        [
+          "See the photos",
+          "https://imgur.com/a/mDckUT9"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/cards/adapter-1.jpg",
+          "alt": "Adapter printed prototype next to the fabric strap",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "assets/cards/adapter-2.jpg",
+          "alt": "Adapter and strap laid out side by side",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "assets/cards/adapter-3.jpg",
+          "alt": "Tracker seated in the printed adapter",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "assets/cards/adapter-4.jpg",
+          "alt": "Printed adapter beside the tracker",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "assets/cards/adapter-5.jpg",
+          "alt": "Tracker, adapter and strap together",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "aspect": "4 / 3"
+    },
+    {
+      "slug": "macos-integration",
+      "title": "Custom macOS systems integration",
+      "kind": "project",
+      "tag": "OpenCore",
+      "art": {
+        "type": "keys",
+        "keys": [
+          "OpenCore",
+          "UEFI",
+          "ACPI",
+          "PCIe",
+          "EFI",
+          "macOS"
+        ]
+      },
+      "paras": [
+        "Built and configured a customized macOS boot environment for unsupported AMD Ryzen hardware using OpenCore, custom EFI configurations, and third-party compatibility software. Tuned UEFI firmware settings, diagnosed ACPI initialization and PCIe enumeration failures, and investigated NVIDIA and Realtek driver compatibility. Iteratively modified, tested, and validated bootloader configurations, using Unix command-line tools, verbose boot logs, and cross-platform hardware testing to troubleshoot operating system and network failures."
+      ],
+      "stack": [
+        "OpenCore",
+        "macOS",
+        "UEFI/BIOS",
+        "ACPI",
+        "PCIe",
+        "Unix Shell",
+        "EFI",
+        "TCP/IP",
+        "GitHub",
+        "SHA-256",
+        "Bootloader Configuration",
+        "Hardware–Software Integration",
+        "System Debugging",
+        "Software Testing &amp; Validation"
+      ],
+      "links": [
+        [
+          "Project repository",
+          "https://github.com/z5rcnws7bz-eng/macos-systems-lab"
+        ]
+      ],
+      "images": [],
+      "aspect": "4 / 3"
+    },
+    {
+      "slug": "linux-systems",
+      "title": "Linux systems & cross-platform compatibility",
+      "kind": "project",
+      "tag": "Linux",
+      "art": {
+        "type": "keys",
+        "keys": [
+          "CachyOS",
+          "Debian",
+          "Ubuntu",
+          "Parrot OS",
+          "Proton",
+          "Wine"
+        ]
+      },
+      "paras": [
+        "Configured and developed Linux environments across multiple hardware platforms, including a Lenovo ThinkPad T14 Gen 2i and a custom Windows desktop powered by an AMD Ryzen 5 1600 (6-core/12-thread processor), NVIDIA GeForce GTX 1660 Ti, and 16 GB RAM. Progressed through Parrot OS, Ubuntu, and Debian-based development environments before exploring CachyOS on desktop hardware. Investigated Linux system architecture, command-line workflows, package management, operating-system configuration, and AMD/NVIDIA hardware compatibility through hands-on installation, troubleshooting, and iterative system development.",
+        "Configured and evaluated Proton and Wine compatibility layers to run and troubleshoot Windows-targeted applications and games within Linux environments. Explored cross-platform application compatibility, runtime behavior, dependency management, GPU compatibility, and software performance across different operating systems."
+      ],
+      "stack": [
+        "Linux Systems Development",
+        "Parrot OS",
+        "Ubuntu",
+        "Debian",
+        "CachyOS",
+        "AMD Ryzen Architecture",
+        "NVIDIA GeForce GTX 1660 Ti",
+        "Linux CLI",
+        "Bash",
+        "Package Management",
+        "Proton",
+        "Wine",
+        "Windows/Linux Compatibility",
+        "GPU Compatibility",
+        "Operating System Configuration",
+        "Hardware–Software Integration",
+        "System Troubleshooting",
+        "Software Compatibility Testing"
+      ],
+      "links": [],
+      "images": [],
+      "aspect": "4 / 3"
+    }
+  ],
+  "experience": [
+    {
+      "icon": "assets/icons/mayoclinic.png",
+      "org": "Mayo Clinic College of Medicine and Science",
+      "role": "Undergraduate medical enrichment",
+      "text": "Explored medical careers and prepared for medical school through mentorship from physicians, medical students, and healthcare leaders."
+    },
+    {
+      "icon": "assets/icons/templehealth.png",
+      "org": "Temple University Hospital",
+      "role": "Radiation Oncology Shadowing Intern",
+      "text": "Gained clinical experience in radiation oncology, observing radiation therapy procedures, cancer treatment planning, and multidisciplinary healthcare workflows."
+    },
+    {
+      "icon": "assets/icons/upenn.png",
+      "org": "University of Pennsylvania",
+      "role": "Engineering Academy Youth Leader",
+      "text": "Mentored international students exploring engineering, biotechnology, nanotechnology, and AI-driven medical innovations through Penn Engineering's summer academy."
+    },
+    {
+      "icon": "assets/icons/target.png",
+      "org": "Target",
+      "role": "Tech / General Merch",
+      "text": "Supported retail operations, customer engagement, and inventory workflows while leveraging AI-powered tools to improve operational efficiency."
+    },
+    {
+      "icon": "assets/black-sheep.png",
+      "org": "The Black Sheep",
+      "role": "Marketing & Advertising",
+      "text": "Executed campus marketing initiatives across print, digital, and social media channels, leveraging audience insights to strengthen brand visibility and engagement."
+    },
+    {
+      "icon": "assets/icons/temple.png",
+      "org": "Brain Exercise Initiative",
+      "role": "President & Co-Founder",
+      "text": "Founded and led Temple University's chapter of a national nonprofit, coordinating volunteer recruitment, executive operations, and community partnerships to support senior cognitive health."
+    },
+    {
+      "icon": "assets/icons/temple.png",
+      "org": "Temple University NCAA Division I Athletics",
+      "role": "Men's Rowing Athlete",
+      "text": "Competed in collegiate rowing while balancing intensive athletic training and STEM academics, earning gold at the 86th Annual Jefferson Dad Vail Regatta."
+    },
+    {
+      "icon": "assets/icons/temple.png",
+      "org": "Temple University Clean-Up Club",
+      "role": "Vice President",
+      "text": "Led community cleanup initiatives and coordinated volunteer efforts to improve environmental conditions across Philadelphia neighborhoods."
+    }
+  ]
+}
