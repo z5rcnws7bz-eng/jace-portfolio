@@ -115,13 +115,13 @@ h1 { font-size: 18px; line-height: 1.4; }
 .stack { list-style: none; padding: 0; margin-top: 40px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14.5px; }
 .stack li { padding: 4px 12px; border-radius: 99px; border: 1px solid var(--hair); background: color-mix(in srgb, var(--card) 35%, transparent); }
 .shots { margin-top: 88px; display: grid; gap: 24px; }
-.shots.wide { grid-template-columns: 1fr 1fr; } .shots.wide .shot:first-child { grid-column: 1 / -1; } .shots.wide .shot:last-child:nth-child(2) { grid-column: 1 / -1; }
+.shots.wide { grid-template-columns: 1fr 1fr; } .shots.wide .shot:first-child:not(:nth-last-child(4)) { grid-column: 1 / -1; } .shots.wide .shot:last-child:nth-child(2) { grid-column: 1 / -1; }
 .shots.wide, .shots.single { max-width: 1104px; }
 .shots.phones, .shots.pages { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding-block: 6px 20px; scroll-padding-inline: clamp(20px, 6.1vw, 72px); }
 .phones .shot { flex: 0 0 min(64vw, 270px); background: none !important; border-radius: 0; } .pages .shot { flex: 0 0 min(80vw, 460px); }
 .shot { display: block; scroll-snap-align: start; border-radius: 16px; overflow: hidden; background: var(--card); cursor: zoom-in; transition: transform .4s var(--out), box-shadow .4s; }
 .shot:hover { transform: translateY(-3px); } .shot:not(.phones .shot):hover { box-shadow: 0 16px 40px #18213326; }
-.shot img { display: block; width: 100%; height: auto; }
+.shot img, .shot video { display: block; width: 100%; height: auto; } .film { background: #fefefe; cursor: pointer; }
 .nextup { margin-top: 96px; } .nextup a { display: flex; align-items: baseline; gap: 14px; padding: 26px 0; border-top: 1px solid var(--hair); color: var(--muted); font-size: 22px; }
 .nextup a:hover { text-decoration: none; } .nextup strong { font-weight: 400; } .nextup svg { margin-left: auto; align-self: center; color: var(--accent); transition: transform .35s var(--back); } .nextup a:hover svg { transform: translateX(6px); }
 .detail h2 { font-size: 18px; margin-top: 72px; scroll-margin-top: 40px; }

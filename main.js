@@ -109,6 +109,12 @@ if (shots.length && window.HTMLDialogElement) {
   box.addEventListener('keydown', e => { if (e.key === 'ArrowRight') set(at + 1); if (e.key === 'ArrowLeft') set(at - 1); });
 }
 
+// ── Looping video: click to pause or play; starts still for people who prefer less motion ─
+$$('.film').forEach(b => {
+  const v = $('video', b); if (still.matches) { v.autoplay = false; v.pause(); }
+  b.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); });
+});
+
 // ── Scroll sound: one soft tick per section, higher near the top of the page ─
 // Generated here, no audio files: a short tone, two overtones, a quick falling knock and a little room echo.
 (() => {

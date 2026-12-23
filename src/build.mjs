@@ -43,7 +43,7 @@ function page({ path, title, desc, body, cls = '', schema = '' }) {
   const up = path.includes('/') ? '../' : '';
   const canonical = SITE + (path === 'index.html' ? '' : path);
   // Links and images in content are written from the site root.
-  body = body.replace(/(href|src)="(?!https?:|mailto:|#|data:)([^"]+)"/g, (m, a, u) => `${a}="${up}${u}"`);
+  body = body.replace(/(href|src|poster)="(?!https?:|mailto:|#|data:)([^"]+)"/g, (m, a, u) => `${a}="${up}${u}"`);
   writeFileSync(new URL(path, root), `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -117,7 +117,7 @@ items.forEach((i, n) => {
   const next = items[(n + 1) % items.length];
   const paper = i.kind === 'research';
   const tall = i.images.length && i.images[0].h > i.images[0].w;
-  const shots = i.images.map((m, k) => `<a class="shot" href="${m.src}" data-zoom><img src="${m.src}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" decoding="async"${k > 1 ? ' loading="lazy"' : ''}></a>`).join('');
+  const shots = i.images.map((m, k) => m.video ? `<button class="shot film" type="button" aria-label="${esc(m.alt)}. Play or pause"><video src="${m.video}" poster="${m.src}" width="${m.w}" height="${m.h}" autoplay muted loop playsinline></video></button>` : `<a class="shot" href="${m.src}" data-zoom><img src="${m.src}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" decoding="async"${k > 1 ? ' loading="lazy"' : ''}></a>`).join('');
   const what = i.slug === 'hemodyn-ai-v2' ? 'Poster' : 'Pages';
   page({
     path: `projects/${i.slug}.html`, title: `${name(i)} · Jace E. Roman`, desc: strip(i.paras[0]).slice(0, 180).replace(/\s\S*$/, '…'), cls: 'detail',

@@ -113,6 +113,13 @@
           "h": 1153
         },
         {
+          "video": "assets/qevora-studio/icon-styles.mp4",
+          "src": "assets/qevora-studio/icon-styles.webp",
+          "alt": "The qevora Studio icon changing between six art styles",
+          "w": 1280,
+          "h": 820
+        },
+        {
           "src": "assets/qevora-studio/home.webp",
           "alt": "qevora Studio start screen asking what to figure out, with the research tools in the sidebar",
           "w": 1800,
