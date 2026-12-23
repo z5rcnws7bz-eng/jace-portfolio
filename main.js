@@ -1,6 +1,5 @@
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-$$('.rise').forEach((e, i) => e.style.setProperty('--d', Math.min(i, 12)));
 
 // ── Light rays: colour depends on the angle from a point just above the page ─
 const FRAG = `precision highp float;
@@ -54,6 +53,11 @@ void main(){
   addEventListener('resize', () => draw()); document.addEventListener('visibilitychange', go); still.addEventListener('change', go); go();
 })();
 
+// Everything that belongs to one page. It runs again when a link swaps the page in place (see the end of
+// this file); `signal` then removes the last page's window listeners.
+function setup(signal) {
+$$('.rise').forEach((e, i) => e.style.setProperty('--d', Math.min(i, 12)));
+
 // ── Index: tabs filter the cards, which are laid out in two columns ─────────
 const feed = $('#feed');
 if (feed) {
@@ -73,14 +77,14 @@ if (feed) {
   function under() { const b = tabs.find(b => b.dataset.tab === tab); line.style.transform = `translateX(${b.offsetLeft}px) scaleX(${b.offsetWidth})`; }
   function pick(name, animate = true) { tab = name; tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab)); under(); lay(animate); }
   const fromHash = () => show[location.hash.slice(1)] ? location.hash.slice(1) : null;
-  tabs.forEach(b => b.addEventListener('click', () => { if (b.dataset.tab === tab) return; pick(b.dataset.tab); history.replaceState(null, '', tab === 'featured' ? location.pathname + location.search : '#' + tab); }));
+  tabs.forEach(b => b.addEventListener('click', () => { if (b.dataset.tab === tab) return; pick(b.dataset.tab); history.replaceState(history.state, '', tab === 'featured' ? location.pathname + location.search : '#' + tab); }));
   $('.tabs').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const n = tabs[(tabs.indexOf(document.activeElement) + d + tabs.length) % tabs.length]; n.focus(); n.click(); });
-  addEventListener('hashchange', () => { const t = fromHash(); if (t && t !== tab) pick(t); });
-  narrow.addEventListener('change', () => { lay(); under(); }); addEventListener('resize', under); document.fonts?.ready.then(under);
+  addEventListener('hashchange', () => { const t = fromHash(); if (t && t !== tab) pick(t); }, { signal });
+  narrow.addEventListener('change', () => { lay(); under(); }, { signal }); addEventListener('resize', under, { signal }); document.fonts?.ready.then(under);
   pick(fromHash() || 'featured', false);
   if (fromHash()) { // jump to the bar; once more after loading, in case late styles or fonts moved it
     const sec = $('.index'), jump = () => { scrollTo({ top: sec.offsetTop + parseFloat(getComputedStyle(sec).paddingTop) - 32, behavior: 'instant' }); at = scrollY; }; let at;
-    jump(); addEventListener('load', () => { if (Math.abs(scrollY - at) < 2) jump(); }, { once: true });
+    jump(); addEventListener('load', () => { if (Math.abs(scrollY - at) < 2) jump(); }, { once: true, signal });
   }
 }
 
@@ -111,9 +115,11 @@ if (shots.length && window.HTMLDialogElement) {
 
 // ── Looping video: click to pause or play; starts still for people who prefer less motion ─
 $$('.film').forEach(b => {
-  const v = $('video', b); if (still.matches) { v.autoplay = false; v.pause(); }
+  const v = $('video', b); v.muted = true; if (still.matches) { v.autoplay = false; v.pause(); }
   b.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); });
 });
+}
+let leave = new AbortController(); setup(leave.signal);
 
 // ── Scroll sound: one soft tick per section, higher near the top of the page ─
 // Generated here, no audio files: a short tone, two overtones, a quick falling knock and a little room echo.
@@ -136,7 +142,7 @@ $$('.film').forEach(b => {
     }
     return b;
   }
-  // Browsers keep a page silent until it has been clicked, tapped or typed on once.
+  // Browsers keep a site silent until it has been clicked, tapped or typed on once.
   function wake() {
     if (!ac) { ac = new Ctx(); out = ac.createGain(); out.gain.value = 1.1; const echo = ac.createConvolver(); echo.normalize = false; echo.buffer = room(); out.connect(ac.destination); out.connect(echo).connect(ac.destination); }
     if (ac.state !== 'running') ac.resume().catch(() => {});
@@ -146,16 +152,60 @@ $$('.film').forEach(b => {
 
   // The current section is the last one whose top has passed the middle of the window. Near the end of
   // the page that line slides down to the bottom edge, so the last sections get their tick too.
+  // Returns its place on the scale: 0 is the top of the page, and long pages share 13 notes.
+  const PARTS = '.intro, .intro h2, .exp li, #feed .card, .shot, .nextup, .detail .intro > p, .detail .ilinks, .stack';
   function current() {
     const h = innerHeight, max = document.documentElement.scrollHeight - h, slide = Math.min(h / 2, max);
     const line = h - h / 2 * (slide > 0 ? Math.min(1, Math.max(0, (max - scrollY) / slide)) : 1);
-    const tops = $$('.intro, .intro h2, .exp li, #feed .card, .shot, .nextup').map(e => e.getBoundingClientRect().top).sort((a, b) => a - b);
-    return Math.max(0, tops.filter((y, i) => y <= line && (!i || y - tops[i - 1] > 24)).length - 1); // side by side counts once
+    const all = $$(PARTS).map(e => e.getBoundingClientRect().top).sort((a, b) => a - b), tops = all.filter((y, i) => !i || y - all[i - 1] > 24); // side by side counts once
+    const passed = y => tops.filter(t => t <= y).length, first = Math.max(1, passed(h / 2 - scrollY)); // already on screen at the top
+    part = Math.max(0, passed(line) - first); return part / Math.max(1, (tops.length - first) / 12);
   }
-  const settle = () => { at = current(); };
+  let part = 0; const settle = () => { current(); at = part; };
   addEventListener('scroll', () => { due ||= requestAnimationFrame(() => {
-    due = 0; const now = current(); if (now === at) return;
-    at = now; if (!ac) wake(); if (ac.state === 'running') play(now);
+    due = 0; const now = Math.round(current()); if (part === at) return;
+    at = part; if (!ac) wake(); if (ac.state === 'running') play(now);
   }); }, { passive: true });
-  addEventListener('resize', settle); addEventListener('load', settle); $$('[data-tab]').forEach(b => b.addEventListener('click', settle)); settle();
+  for (const e of ['resize', 'load', 'pageswapped']) addEventListener(e, settle);
+  document.addEventListener('click', e => { if (e.target.closest('[data-tab]')) settle(); }); settle();
+})();
+
+// ── Links inside the site swap the page in place ───────────────────────────
+// A full page load would silence the scroll sound until the next click. Anything unexpected loads normally.
+(() => {
+  if (!/^http/.test(location.protocol) || !window.fetch) return;
+  const script = document.querySelector('script[src*="main.js"]').src, bare = () => location.pathname + location.search;
+  let here = bare(), turn = 0, busy = false, timer = 0;
+  const keep = () => { clearTimeout(timer); timer = 0; if (!busy) history.replaceState({ y: scrollY }, ''); };
+  addEventListener('scroll', () => { if (!busy) { clearTimeout(timer); timer = setTimeout(keep, 250); } }, { passive: true });
+
+  async function show(url, y) { // y: where to scroll back to, or undefined for a new visit
+    const mine = ++turn; let doc;
+    try {
+      const r = await fetch(url.href.split('#')[0]); if (!r.ok) throw 0; doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+      const s = doc.querySelector('script[src*="main.js"]'); if (!doc.querySelector('main') || new URL(s.getAttribute('src'), r.url).href !== script) throw 0; // the site was updated
+    } catch { if (mine === turn) y === undefined ? location.assign(url.href) : location.reload(); return; }
+    if (mine !== turn) return;
+    const swap = () => {
+      if (mine !== turn) return;
+      if (y === undefined) { keep(); history.pushState({ y: 0 }, '', url.href); }
+      busy = true; here = bare(); leave.abort(); leave = new AbortController();
+      $$('dialog.zoom').forEach(d => d.remove()); document.title = doc.title; document.body.className = doc.body.className;
+      for (const s of ['main', '.foot']) $(s).replaceWith(document.importNode(doc.querySelector(s), true));
+      scrollTo({ top: 0, behavior: 'instant' }); setup(leave.signal);
+      const spot = url.hash && document.getElementById(url.hash.slice(1));
+      if (y !== undefined) scrollTo({ top: y, behavior: 'instant' }); else if (spot) spot.scrollIntoView({ behavior: 'instant' });
+      const m = $('main'); m.tabIndex = -1; m.style.outline = 'none'; m.focus({ preventScroll: true });
+      busy = false; dispatchEvent(new Event('pageswapped'));
+    };
+    if (document.startViewTransition && !still.matches) document.startViewTransition(swap); else swap();
+  }
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return;
+    const u = new URL(a.href), root = new URL('.', script).pathname;
+    if (u.origin !== location.origin || !u.pathname.startsWith(root) || !/(\/|\.html)$/.test(u.pathname) || u.pathname + u.search === bare()) return;
+    e.preventDefault(); show(u);
+  });
+  addEventListener('popstate', e => { if (bare() === here) { turn++; busy = false; return; } clearTimeout(timer); busy = true; show(new URL(location.href), e.state?.y ?? 0); });
 })();

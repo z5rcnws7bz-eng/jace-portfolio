@@ -277,42 +277,61 @@
       "aspect": "4 / 3"
     },
     {
-      "slug": "owltek",
-      "title": "OwlTek: Bell Tower Blackout",
+      "slug": "temprillion",
+      "title": "Temprillion",
       "kind": "project",
-      "tag": "Hackathon",
+      "tag": "Daily game",
       "art": {
         "type": "cover",
-        "img": "assets/cards/owltek.jpg"
+        "img": "assets/temprillion/home.webp"
       },
       "paras": [
-        "Architected and developed a real-time multiplayer 8-bit social deduction and campus restoration game for the OpenAI Hackathon, featuring low-latency WebSocket synchronization, multi-room top-down spatial navigation across authentic Temple University landmarks, an event-driven sabotage and emergency voting engine, spectator ghost states, interactive engineering minigames, and autonomous AI bots for solo and cross-device testing."
+        "A daily trivia game: a Temple University and Philadelphia adaptation of the famous <a href=\"https://krillion.io/\" target=\"_blank\" rel=\"noopener\">Krillion</a> game. Everyone gets the same seven prompts, with 25 seconds for each. The rarer your valid answer, the higher your owl flies up the Bell Tower, and a perfect 700 is possible every day.",
+        "Built the whole game: a bank of more than 100 prompts and about 6,800 accepted answers, matching that understands typos, nicknames and full sentences, a daily leaderboard, an archive of past climbs, and day and night versions of a pixel-art campus and skyline.",
+        "Answers and scoring stay on the server so they can’t be read from the page. Player feedback is screened for abuse, saved to a database and sent to the game’s Discord. Unofficial, and not affiliated with Temple University."
       ],
       "stack": [
         "Full-Stack Game Development",
-        "WebSockets (Socket.io)",
-        "React.js",
-        "Node.js",
-        "Distributed State Synchronization",
-        "Netlify Serverless Functions",
+        "JavaScript",
+        "Cloudflare Workers",
+        "Cloudflare D1 (SQL)",
+        "Fuzzy Answer Matching",
         "Web Audio API",
-        "Event-Driven Architecture",
-        "Autonomous AI Simulation",
-        "Custom Pixel Art Engine",
+        "Pixel Art (Python)",
+        "Content Moderation",
+        "Discord Webhooks",
         "Responsive Cross-Device Design"
       ],
       "links": [
         [
-          "Play Bell Tower Blackout",
-          "https://owltektemple.netlify.app/"
+          "Play Temprillion",
+          "https://temprillion.qevora.dev/"
         ]
       ],
       "images": [
         {
-          "src": "assets/cards/owltek.jpg",
-          "alt": "OwlTek: Bell Tower Blackout start screen with a pixel-art campus map and owl customization panel",
-          "w": 1400,
-          "h": 1262
+          "src": "assets/temprillion/home.webp",
+          "alt": "Temprillion start screen: a pixel-art owl on the steps of the Bell Tower with the Philadelphia skyline behind",
+          "w": 1800,
+          "h": 1153
+        },
+        {
+          "src": "assets/temprillion/climb.webp",
+          "alt": "Temprillion mid-climb: the owl flies up the tower after a 100-point answer, Beury Beach",
+          "w": 1800,
+          "h": 1153
+        },
+        {
+          "src": "assets/temprillion/results.webp",
+          "alt": "Temprillion results: 575 of 700 points, with the points for each answer",
+          "w": 1800,
+          "h": 1153
+        },
+        {
+          "src": "assets/temprillion/night.webp",
+          "alt": "Temprillion start screen at night, with the skyline lit up",
+          "w": 1800,
+          "h": 1153
         }
       ],
       "featured": true,
