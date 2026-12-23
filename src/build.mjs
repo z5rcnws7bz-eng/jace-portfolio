@@ -31,7 +31,7 @@ const ICON = {
 const SOCIAL = [
   ['linkedin.com/in/jace-e-roman-707403344', 'https://www.linkedin.com/in/jace-e-roman-707403344/', 'linkedin'],
   ['github.com/z5rcnws7bz-eng', 'https://github.com/z5rcnws7bz-eng', 'github'],
-  ['x.com/Aceennw', 'https://x.com/Aceennw', 'x'],
+  ['x.com/rom3ndev', 'https://x.com/rom3ndev', 'x'],
   ['google scholar', 'https://scholar.google.com/citations?user=FJ5T8KwAAAAJ', 'scholar'],
   ['zenodo', 'https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Roman%2C%20Jace%20E.%22&amp;l=list&amp;p=1&amp;s=10&amp;sort=bestmatch', 'paper'],
 ];

@@ -108,3 +108,48 @@ if (shots.length && window.HTMLDialogElement) {
   box.addEventListener('cancel', e => { e.preventDefault(); close(); });
   box.addEventListener('keydown', e => { if (e.key === 'ArrowRight') set(at + 1); if (e.key === 'ArrowLeft') set(at - 1); });
 }
+
+// ── Scroll sound: one soft tick per section, higher near the top of the page ─
+// Generated here, no audio files: a short tone, two overtones, a quick falling knock and a little room echo.
+(() => {
+  const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
+  const SCALE = [0, -2, -5, -7, -9], note = i => 1174.66 * 2 ** (SCALE[i % 5] / 12 - Math.floor(i / 5)); // F major pentatonic, going down from D6
+  const ticks = {}; let ac, out, at, due = 0;
+  function room() { // 0.4 s of fading noise, different in each ear
+    const sr = ac.sampleRate, n = Math.round(sr * .4), b = ac.createBuffer(2, n, sr); let s = 7;
+    for (const c of [0, 1]) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) { s = s * 16807 % 2147483647; d[i] = i < sr * .006 ? 0 : (s / 1073741823.5 - 1) * .0066 * (1 - i / n) ** 2.2; } }
+    return b;
+  }
+  function tick(f) {
+    const sr = ac.sampleRate, n = Math.round(sr * .06), b = ac.createBuffer(1, n, sr), d = b.getChannelData(0), w = 2 * Math.PI * f;
+    const env = (t, rise, fall) => t < rise ? t / rise : Math.exp((rise - t) / fall);
+    for (let i = 0; i < n; i++) {
+      const t = i / sr;
+      d[i] = .017 * Math.sin(w * t) * env(t, .0022, .0074) + .0029 * Math.sin(w * 2.57 * t) * env(t, .0022, .0048) + .0008 * Math.sin(w * 4.2 * t) * env(t, .0022, .0049)
+        + .044 * Math.sin(w * (.1 * t + .0236 * (1 - Math.exp(-t / .0328)))) * env(t, .0011, .0032);
+    }
+    return b;
+  }
+  // Browsers keep a page silent until it has been clicked, tapped or typed on once.
+  function wake() {
+    if (!ac) { ac = new Ctx(); out = ac.createGain(); out.gain.value = 1.1; const echo = ac.createConvolver(); echo.normalize = false; echo.buffer = room(); out.connect(ac.destination); out.connect(echo).connect(ac.destination); }
+    if (ac.state !== 'running') ac.resume().catch(() => {});
+  }
+  for (const e of ['pointerdown', 'pointerup', 'touchend', 'keydown']) addEventListener(e, wake, { passive: true });
+  function play(i) { const s = ac.createBufferSource(); s.buffer = ticks[i] ||= tick(note(i)); s.connect(out); s.start(); }
+
+  // The current section is the last one whose top has passed the middle of the window. Near the end of
+  // the page that line slides down to the bottom edge, so the last sections get their tick too.
+  function current() {
+    const h = innerHeight, max = document.documentElement.scrollHeight - h, slide = Math.min(h / 2, max);
+    const line = h - h / 2 * (slide > 0 ? Math.min(1, Math.max(0, (max - scrollY) / slide)) : 1);
+    const tops = $$('.intro, .intro h2, .exp li, #feed .card, .shot, .nextup').map(e => e.getBoundingClientRect().top).sort((a, b) => a - b);
+    return Math.max(0, tops.filter((y, i) => y <= line && (!i || y - tops[i - 1] > 24)).length - 1); // side by side counts once
+  }
+  const settle = () => { at = current(); };
+  addEventListener('scroll', () => { due ||= requestAnimationFrame(() => {
+    due = 0; const now = current(); if (now === at) return;
+    at = now; if (!ac) wake(); if (ac.state === 'running') play(now);
+  }); }, { passive: true });
+  addEventListener('resize', settle); addEventListener('load', settle); $$('[data-tab]').forEach(b => b.addEventListener('click', settle)); settle();
+})();
