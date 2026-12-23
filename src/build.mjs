@@ -108,7 +108,7 @@ ${email('jace.roman@temple.edu')}
 ${email('jace@qevora.dev')}</div>
 </section>
 <section class="wrap index" aria-labelledby="index-title">
-<div class="bar rise"><h2 id="index-title">Index</h2><div class="tabs" role="group" aria-label="Filter the index"><button type="button" data-tab="featured" aria-pressed="true">Featured</button><button type="button" data-tab="projects" aria-pressed="false">Projects</button><button type="button" data-tab="research" aria-pressed="false">Research</button><button type="button" data-tab="creative" aria-pressed="false">Creative direction</button><span class="underline" aria-hidden="true"></span></div></div>
+<div class="bar rise"><h2 id="index-title">Index</h2><div class="tabs" role="group" aria-label="Filter the index"><button type="button" data-tab="featured" aria-pressed="true">Featured</button><button type="button" data-tab="creative" aria-pressed="false">Creative direction</button><button type="button" data-tab="projects" aria-pressed="false">Projects</button><button type="button" data-tab="research" aria-pressed="false">Research</button><span class="underline" aria-hidden="true"></span></div></div>
 <div id="feed" class="rise">${items.map(card).join('\n')}</div>
 </section>
 </main>
@@ -151,7 +151,7 @@ page({
 <p class="role rise">Software engineer, computational researcher and rowing athlete</p>
 <p class="rise">I’m the founder of <a class="brand" href="https://qevora.dev/about/"><img src="assets/qevora.svg" alt="">qevora</a>, where I’m building qevora Studio, a native macOS research app that brings sources, AI agents, code and writing into one workspace.</p>
 <p class="rise">I’m a software engineer and medicine undergrad at <a href="https://temple.edu" target="_blank" rel="noopener">Temple University</a>. I built <a href="projects/hemodyn-ai-v2.html">HemoDyn</a>, a physics-guided machine learning framework for early prediction of hemodynamic changes across progressive arterial stenosis.</p>
-<p class="rise">I’ve shadowed radiation oncology at <a href="https://www.templehealth.org" target="_blank" rel="noopener">Temple Hospital</a> and spent a summer at <a href="https://www.seas.upenn.edu" target="_blank" rel="noopener">UPenn Engineering &amp; Applied Sciences</a>.</p>
+<p class="rise">I’ve shadowed radiation oncology at <a href="https://www.templehealth.org" target="_blank" rel="noopener">Temple Hospital</a> and spent my most recent summer at <a href="https://www.seas.upenn.edu/" target="_blank" rel="noopener">UPenn Engineering &amp; Applied Sciences</a>.</p>
 <h2 class="rise">Outside of work</h2>
 <dl class="facts rise"><div><dt>Community service</dt><dd>206.93 hours</dd></div><div><dt>Research</dt><dd>~446 hours</dd></div><div><dt>Drawing</dt><dd>2M+ views on TikTok</dd></div><div><dt>Overwatch, competitively</dt><dd>600+ hours</dd></div></dl>
 <h2 id="experience" class="rise">Experience</h2>
