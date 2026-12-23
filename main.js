@@ -117,19 +117,67 @@ if (shots.length && window.HTMLDialogElement) {
   box.addEventListener('keydown', e => { if (e.key === 'ArrowRight') set(at + 1); if (e.key === 'ArrowLeft') set(at - 1); });
 }
 
-// ── Films with sound: they start silent and loop; the button turns the sound on ─
+// ── Every film gets the same control bar: play, position, time, sound, full screen ─
+// Films start silent and loop. Without this script the browser's own controls stay.
+const glyph = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const SPEAKER = '<path d="M3.5 9.5v5h3.3l5 4.2V5.300L6.800 9.500Z" fill="currentColor"/>';
+const GLYPH = {
+  play: glyph('<path d="M7.500 5v14l11.500-7Z" fill="currentColor"/>'),
+  pause: glyph('<path d="M8 5.500v13M16 5.500v13" stroke-width="4.600"/>'),
+  loud: glyph(SPEAKER + '<path d="M15.600 9a4.200 4.200 0 0 1 0 6M18.200 6.200a8.200 8.200 0 0 1 0 11.600"/>'),
+  mute: glyph(SPEAKER + '<path d="m16 9.400 5.200 5.200m0-5.200L16 14.600"/>'),
+  grow: glyph('<path d="M14.500 4H20v5.500M20 4l-5.600 5.600M9.500 20H4v-5.500M4 20l5.600-5.600M4 9.500V4h5.500M4 4l5.600 5.600M20 14.500V20h-5.500M20 20l-5.600-5.600"/>'),
+  shrink: glyph('<path d="M20 9.500h-5.500V4M14.500 9.500 20 4M4 14.500h5.500V20M9.500 14.500 4 20M9.500 4v5.500H4M9.500 9.500 4 4M14.500 20v-5.500H20M14.500 14.500 20 20"/>'),
+};
+const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 $$('.player').forEach(d => {
-  const v = $('video', d), b = $('.sound', d); v.muted = true; b.hidden = false;
-  if (still.matches) { v.autoplay = false; v.pause(); } else v.play().catch(() => {});
-  const mark = () => { const on = !v.muted && v.volume > 0; b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'Sound on' : 'Sound off'; };
-  v.addEventListener('volumechange', mark); // also follows the player's own mute control
-  b.addEventListener('click', () => { v.muted = !v.muted; if (!v.muted) { if (!v.volume) v.volume = 1; v.play().catch(() => {}); } mark(); });
-});
+  const v = $('video', d), sound = $('.sound', d), bar = document.createElement('div');
+  bar.className = 'controls'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Video controls');
+  bar.innerHTML = `<button type="button" class="c-play"></button><input type="range" class="c-seek" min="0" max="1" step="any" value="0" aria-label="Position"><span class="c-time" aria-hidden="true"><b>0:00</b> / <i>0:00</i></span>${sound ? '<button type="button" class="c-mute"></button><input type="range" class="c-vol" min="0" max="1" step=".05" value="0" aria-label="Volume">' : ''}<button type="button" class="c-full"></button>`;
+  v.removeAttribute('controls'); v.muted = true; d.append(bar);
+  const play = $('.c-play', bar), seek = $('.c-seek', bar), now = $('b', bar), end = $('i', bar), mute = $('.c-mute', bar), vol = $('.c-vol', bar), full = $('.c-full', bar);
+  const face = (b, icon, label) => { b.innerHTML = GLYPH[icon]; b.setAttribute('aria-label', label); b.title = label; };
+  const toggle = () => { if (v.paused) v.play().catch(() => {}); else v.pause(); };
 
-// ── Looping video: click to pause or play; starts still for people who prefer less motion ─
-$$('.film').forEach(b => {
-  const v = $('video', b); v.muted = true; if (still.matches) { v.autoplay = false; v.pause(); }
-  b.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); });
+  // the bar steps aside while the film plays and nobody is using it
+  let timer = 0, asleep = false;
+  const busy = () => v.paused || $(':focus-visible', bar) || $(':active', bar), hide = () => { if (!busy()) d.classList.add('idle'); };
+  const wake = () => { d.classList.remove('idle'); clearTimeout(timer); timer = setTimeout(hide, 2600); };
+  d.addEventListener('pointerdown', e => { asleep = e.pointerType !== 'mouse' && d.classList.contains('idle'); }, true);
+  ['pointermove', 'pointerdown', 'focusin', 'focusout', 'keydown'].forEach(t => d.addEventListener(t, wake));
+  d.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { clearTimeout(timer); timer = setTimeout(hide, 300); } });
+
+  const len = () => Number.isFinite(v.duration) ? v.duration : 0;
+  const place = () => {
+    const n = len(), t = v.currentTime; if (n) { seek.max = n; seek.value = t; } seek.style.setProperty('--p', n ? t / n : 0);
+    now.textContent = clock(t); end.textContent = clock(Math.round(n)); seek.setAttribute('aria-valuetext', `${clock(t)} of ${clock(Math.round(n))}`);
+  };
+  let frame = 0; const run = () => { place(); frame = v.paused || !v.isConnected ? 0 : requestAnimationFrame(run); };
+  const state = () => { face(play, v.paused ? 'play' : 'pause', v.paused ? 'Play' : 'Pause'); wake(); if (!v.paused && !frame) run(); };
+  ['play', 'pause'].forEach(t => v.addEventListener(t, state));
+  ['loadedmetadata', 'durationchange', 'seeked'].forEach(t => v.addEventListener(t, place));
+  seek.addEventListener('input', () => { v.currentTime = +seek.value; place(); });
+  seek.addEventListener('keydown', e => { const s = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key]; if (s) { e.preventDefault(); v.currentTime = Math.min(len(), Math.max(0, v.currentTime + s)); place(); } });
+  play.addEventListener('click', toggle);
+  v.addEventListener('click', () => { if (asleep) asleep = false; else toggle(); }); // on a phone the first tap only brings the bar back
+
+  if (sound) {
+    const mark = () => {
+      const on = !v.muted && v.volume > 0, l = on ? v.volume : 0; sound.setAttribute('aria-pressed', on); $('span', sound).textContent = on ? 'Sound on' : 'Sound off';
+      face(mute, on ? 'loud' : 'mute', on ? 'Mute' : 'Turn the sound on'); vol.value = l; vol.style.setProperty('--p', l); vol.setAttribute('aria-valuetext', `${Math.round(l * 100)}%`);
+    };
+    const flip = () => { if (!v.muted && v.volume) v.muted = true; else { v.muted = false; if (!v.volume) v.volume = 1; v.play().catch(() => {}); } mark(); };
+    v.addEventListener('volumechange', mark); sound.hidden = false; [sound, mute].forEach(b => b.addEventListener('click', flip));
+    vol.addEventListener('input', () => { v.volume = +vol.value; v.muted = !+vol.value; mark(); }); mark();
+  }
+
+  const big = () => document.fullscreenElement === d, size = () => face(full, big() ? 'shrink' : 'grow', big() ? 'Exit full screen' : 'Full screen');
+  if (!d.requestFullscreen && !v.webkitEnterFullscreen) full.hidden = true;
+  full.addEventListener('click', () => { if (big()) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen().catch(() => {}); else v.webkitEnterFullscreen(); });
+  d.addEventListener('fullscreenchange', size); size();
+
+  if (still.matches) { v.autoplay = false; v.pause(); } else v.play().catch(() => {}); // starts still for people who prefer less motion
+  state(); place();
 });
 }
 let leave = new AbortController(); setup(leave.signal);

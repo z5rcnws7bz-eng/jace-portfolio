@@ -120,7 +120,7 @@ items.forEach((i, n) => {
   const next = items[(n + 1) % items.length];
   const paper = i.kind === 'research', creative = i.kind === 'creative';
   const tall = i.images.length && i.images[0].h > i.images[0].w;
-  const shots = i.images.map((m, k) => m.sound ? `<div class="shot player"><video src="${m.video}" poster="${m.src}" width="${m.w}" height="${m.h}" controls autoplay muted loop playsinline aria-label="${esc(m.alt)}"></video><button class="sound" type="button" aria-pressed="false" hidden>${ICON.mute}${ICON.sound}<span>Sound off</span></button></div>` : m.video ? `<button class="shot film" type="button" aria-label="${esc(m.alt)}. Play or pause"><video src="${m.video}" poster="${m.src}" width="${m.w}" height="${m.h}" autoplay muted loop playsinline></video></button>` : `<a class="shot" href="${m.src}" data-zoom><img src="${m.src}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" decoding="async"${k > 1 ? ' loading="lazy"' : ''}></a>`).join('');
+  const shots = i.images.map((m, k) => m.video ? `<div class="shot player"><video src="${m.video}" poster="${m.src}" width="${m.w}" height="${m.h}" controls autoplay muted loop playsinline aria-label="${esc(m.alt)}"></video>${m.sound ? `<button class="sound" type="button" aria-pressed="false" hidden>${ICON.mute}${ICON.sound}<span>Sound off</span></button>` : ''}</div>` : `<a class="shot" href="${m.src}" data-zoom><img src="${m.src}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" decoding="async"${k > 1 ? ' loading="lazy"' : ''}></a>`).join('');
   const what = i.slug === 'hemodyn-ai-v2' ? 'Poster' : 'Pages';
   page({
     path: `projects/${i.slug}.html`, title: `${name(i)} · Jace E. Roman`, desc: strip(i.paras[0]).slice(0, 180).replace(/\s\S*$/, '…'), cls: 'detail',
