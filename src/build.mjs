@@ -26,6 +26,8 @@ const ICON = {
   right: I('<path d="M5 12h14M13 6l6 6-6 6"/>', LINE),
   left: I('<path d="M19 12H5M11 6l-6 6 6 6"/>', LINE),
   copy: I('<rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6.500A2.500 2.500 0 0 0 13.500 4h-7A2.500 2.500 0 0 0 4 6.500v7A2.500 2.500 0 0 0 6.500 16H8"/>', LINE),
+  mute: I('<path d="M11 5 6 9H3v6h3l5 4V5ZM16 9.500l5 5M21 9.500l-5 5"/>', LINE),
+  sound: I('<path d="M11 5 6 9H3v6h3l5 4V5ZM15.500 9a4.200 4.200 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/>', LINE),
   pin: I('<path d="M14.600 2.600 21.400 9.400l-1.700 1.200-1.400-.3-3.500 3.500.2 3.600-1.500 1.500-4-4L4.800 19.600l-.9-.9 4.700-4.700-4-4 1.500-1.500 3.600.2 3.500-3.500-.3-1.400 1.700-1.200Z"/>'),
 };
 const SOCIAL = [
@@ -85,6 +87,7 @@ const ART = {
   poster: (a, l) => `<span class="sheet">${pic(a.img, l)}</span>`,
   figure: (a, l) => `<span class="sheet">${pic(a.img, l)}</span>`,
   cover: (a, l) => pic(a.img, l),
+  clip: (a, l) => `${pic(a.img, l)}<video src="${a.video}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>`, // plays while on screen, see main.js
   keys: a => a.keys.map(k => `<span class="cap">${k}</span>`).join(''),
 };
 const name = i => i.short || i.title;
@@ -105,7 +108,7 @@ ${email('jace.roman@temple.edu')}
 ${email('jace@qevora.dev')}</div>
 </section>
 <section class="wrap index" aria-labelledby="index-title">
-<div class="bar rise"><h2 id="index-title">Index</h2><div class="tabs" role="group" aria-label="Filter the index"><button type="button" data-tab="featured" aria-pressed="true">Featured</button><button type="button" data-tab="projects" aria-pressed="false">Projects</button><button type="button" data-tab="research" aria-pressed="false">Research</button><span class="underline" aria-hidden="true"></span></div></div>
+<div class="bar rise"><h2 id="index-title">Index</h2><div class="tabs" role="group" aria-label="Filter the index"><button type="button" data-tab="featured" aria-pressed="true">Featured</button><button type="button" data-tab="projects" aria-pressed="false">Projects</button><button type="button" data-tab="research" aria-pressed="false">Research</button><button type="button" data-tab="creative" aria-pressed="false">Creative direction</button><span class="underline" aria-hidden="true"></span></div></div>
 <div id="feed" class="rise">${items.map(card).join('\n')}</div>
 </section>
 </main>
@@ -115,22 +118,23 @@ ${footer}`,
 // ── Project pages ──────────────────────────────────────────────────────────
 items.forEach((i, n) => {
   const next = items[(n + 1) % items.length];
-  const paper = i.kind === 'research';
+  const paper = i.kind === 'research', creative = i.kind === 'creative';
   const tall = i.images.length && i.images[0].h > i.images[0].w;
-  const shots = i.images.map((m, k) => m.video ? `<button class="shot film" type="button" aria-label="${esc(m.alt)}. Play or pause"><video src="${m.video}" poster="${m.src}" width="${m.w}" height="${m.h}" autoplay muted loop playsinline></video></button>` : `<a class="shot" href="${m.src}" data-zoom><img src="${m.src}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" decoding="async"${k > 1 ? ' loading="lazy"' : ''}></a>`).join('');
+  const shots = i.images.map((m, k) => m.sound ? `<div class="shot player"><video src="${m.video}" poster="${m.src}" width="${m.w}" height="${m.h}" controls autoplay muted loop playsinline aria-label="${esc(m.alt)}"></video><button class="sound" type="button" aria-pressed="false" hidden>${ICON.mute}${ICON.sound}<span>Sound off</span></button></div>` : m.video ? `<button class="shot film" type="button" aria-label="${esc(m.alt)}. Play or pause"><video src="${m.video}" poster="${m.src}" width="${m.w}" height="${m.h}" autoplay muted loop playsinline></video></button>` : `<a class="shot" href="${m.src}" data-zoom><img src="${m.src}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" decoding="async"${k > 1 ? ' loading="lazy"' : ''}></a>`).join('');
   const what = i.slug === 'hemodyn-ai-v2' ? 'Poster' : 'Pages';
   page({
     path: `projects/${i.slug}.html`, title: `${name(i)} · Jace E. Roman`, desc: strip(i.paras[0]).slice(0, 180).replace(/\s\S*$/, '…'), cls: 'detail',
     body: `<main>
 <section class="intro">
-<header class="top rise"><a class="back" href="index.html#${paper ? 'research' : 'projects'}">${ICON.left}Index</a></header>
+<header class="top rise"><a class="back" href="index.html#${paper ? 'research' : creative ? 'creative' : 'projects'}">${ICON.left}Index</a></header>
 <h1 class="rise">${esc(i.title)}</h1>
 <p class="role rise">${i.tag}</p>
 ${i.paras.map(p => `<p class="rise">${p}</p>`).join('\n')}
 ${i.links.length || i.pdf ? `<div class="ilinks rise">${[...(i.pdf ? [[what === 'Poster' ? 'Open the poster PDF' : 'Open the full PDF', i.pdf]] : []), ...i.links].map(([t, u]) => `<a class="ilink" href="${u}"${ext(u) || ' target="_blank"'}><span class="swap one">${ICON.arrow}</span>${t}</a>`).join('\n')}</div>` : ''}
 ${i.stack.length ? `<ul class="stack rise" aria-label="Skills and tools">${i.stack.map(s => `<li>${s}</li>`).join('')}</ul>` : ''}
 </section>
-${shots ? `<section class="wrap shots rise ${paper && tall ? 'pages' : tall ? 'phones' : i.images.length === 1 ? 'single' : 'wide'}" aria-label="${paper ? what : 'Screenshots'}">${shots}</section>` : ''}
+${shots ? `<section class="wrap shots rise ${paper && tall ? 'pages' : tall ? 'phones' : i.images.length === 1 ? 'single' : 'wide'}${creative && i.images[0].w / i.images[0].h < 1.3 ? ' square' : ''}" aria-label="${paper ? what : creative ? (i.images[0].video ? 'Film' : 'Artwork') : 'Screenshots'}">${shots}</section>` : ''}
+${i.credits ? `<section class="wrap credits rise" aria-label="Credits">${i.credits.map(c => `<p>${c}</p>`).join('')}</section>` : ''}
 <nav class="wrap nextup" aria-label="Next project"><a href="projects/${next.slug}.html"><span>Next</span><strong>${esc(name(next))}</strong>${ICON.right}</a></nav>
 </main>
 ${footer}`,

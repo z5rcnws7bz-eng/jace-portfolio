@@ -723,6 +723,337 @@
       "links": [],
       "images": [],
       "aspect": "4 / 3"
+    },
+    {
+      "slug": "crew-trailer",
+      "title": "qu crew trailer",
+      "kind": "creative",
+      "tag": "Trailer",
+      "art": {
+        "type": "clip",
+        "img": "assets/creative/crew-trailer-card.webp",
+        "video": "assets/creative/crew-trailer-card.mp4"
+      },
+      "paras": [
+        "Directed a 90-second trailer for qu crew, the team of research agents in <a href=\"projects/qevora-studio.html\">qevora Studio</a>. It follows one request, “Read my 40 papers”, from the question to a table of answers that each carry the sentence they came from.",
+        "Each agent has its own face, hair, outfit and way of moving, so the crew reads as a cast. The camera moves, pacing and music come from the Strawberry browser ad, which this film recreates for qevora."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Character Design",
+        "Motion Design",
+        "Storyboarding",
+        "Product Marketing"
+      ],
+      "links": [],
+      "images": [
+        {
+          "src": "assets/creative/crew-trailer.webp",
+          "alt": "qu crew trailer, 90 seconds",
+          "w": 1920,
+          "h": 1080,
+          "video": "assets/creative/crew-trailer.mp4",
+          "sound": true
+        }
+      ],
+      "credits": [
+        "Music and sound effects: from the Strawberry browser ad. They belong to their owners and are not my work."
+      ],
+      "aspect": "16 / 9"
+    },
+    {
+      "slug": "match-cut",
+      "title": "qevora match cut trailer",
+      "kind": "creative",
+      "tag": "Trailer",
+      "art": {
+        "type": "clip",
+        "img": "assets/creative/match-cut-card.webp",
+        "video": "assets/creative/match-cut-card.mp4"
+      },
+      "paras": [
+        "Directed a 15-second trailer in which one curved horizon never moves while everything on it changes: tissue, a fingerprint, a leaf, a gauge, a radar screen and, at the end, a brain scan with the qevora mark rising over it.",
+        "The match cut idea is modelled on a film for Claude. Most of the scenes are drawn in code, and the score is built from single recorded sounds."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Motion Design",
+        "Match Cutting",
+        "Sound Design",
+        "Generative Graphics"
+      ],
+      "links": [],
+      "images": [
+        {
+          "src": "assets/creative/match-cut.webp",
+          "alt": "qevora match cut trailer, 15 seconds",
+          "w": 1920,
+          "h": 1080,
+          "video": "assets/creative/match-cut.mp4",
+          "sound": true
+        }
+      ],
+      "credits": [
+        "Microscopy from Wellcome Collection, edited, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>: <a href=\"https://wellcomecollection.org/works/rrdtjtzr\" target=\"_blank\" rel=\"noopener\">Rabbit cerebellum</a> and <a href=\"https://wellcomecollection.org/works/b549zbka\" target=\"_blank\" rel=\"noopener\">Stomach from a neonatal dog, longitudinal section</a>, David Linstead.",
+        "Sounds from freesound.org, edited, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>: <a href=\"https://freesound.org/people/Halleck/\" target=\"_blank\" rel=\"noopener\">Halleck</a>, <a href=\"https://freesound.org/people/LoafDV/\" target=\"_blank\" rel=\"noopener\">LoafDV</a>, <a href=\"https://freesound.org/people/MattRuthSound/\" target=\"_blank\" rel=\"noopener\">MattRuthSound</a>, <a href=\"https://freesound.org/people/MeijstroAudio/\" target=\"_blank\" rel=\"noopener\">MeijstroAudio</a>, <a href=\"https://freesound.org/people/Vilkas_Sound/\" target=\"_blank\" rel=\"noopener\">Vilkas_Sound</a>, <a href=\"https://freesound.org/people/VlatkoBlazek/\" target=\"_blank\" rel=\"noopener\">VlatkoBlazek</a>, <a href=\"https://freesound.org/people/mokasza/\" target=\"_blank\" rel=\"noopener\">mokasza</a>, <a href=\"https://freesound.org/people/xserra/\" target=\"_blank\" rel=\"noopener\">xserra</a>, <a href=\"https://freesound.org/people/zenosounds/\" target=\"_blank\" rel=\"noopener\">zenosounds</a>."
+      ],
+      "aspect": "16 / 9"
+    },
+    {
+      "slug": "pixel-trailer",
+      "title": "qevora pixel trailer",
+      "kind": "creative",
+      "tag": "Trailer",
+      "art": {
+        "type": "clip",
+        "img": "assets/creative/pixel-trailer-card.webp",
+        "video": "assets/creative/pixel-trailer-card.mp4"
+      },
+      "paras": [
+        "Directed a 22-second brand film where the qevora character stays in the center of the frame, drawn in pixels, while the world around it changes from a grid to a browser, a clock, a terminal and a globe.",
+        "It uses three colors and one dot pattern throughout, and ends on “From curiosity to impact”. The format is modelled on a reference video I liked on X."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Motion Design",
+        "Pixel Art",
+        "Brand Identity",
+        "Sound Design"
+      ],
+      "links": [],
+      "images": [
+        {
+          "src": "assets/creative/pixel-trailer.webp",
+          "alt": "qevora pixel trailer, 22 seconds",
+          "w": 1920,
+          "h": 1080,
+          "video": "assets/creative/pixel-trailer.mp4",
+          "sound": true
+        }
+      ],
+      "credits": [
+        "Music: <a href=\"https://archive.org/details/pandacd-105-vendaface\" target=\"_blank\" rel=\"noopener\">Air Hockey Saloon</a> by Chris Zabriskie, edited, <a href=\"https://creativecommons.org/licenses/by/3.0/\" target=\"_blank\" rel=\"noopener\">CC BY 3.0</a>.",
+        "Sounds from freesound.org, edited, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>: <a href=\"https://freesound.org/people/damjancd/\" target=\"_blank\" rel=\"noopener\">damjancd</a>, <a href=\"https://freesound.org/people/MattRuthSound/\" target=\"_blank\" rel=\"noopener\">MattRuthSound</a>, <a href=\"https://freesound.org/people/mokasza/\" target=\"_blank\" rel=\"noopener\">mokasza</a>, <a href=\"https://freesound.org/people/xserra/\" target=\"_blank\" rel=\"noopener\">xserra</a>, <a href=\"https://freesound.org/people/zenosounds/\" target=\"_blank\" rel=\"noopener\">zenosounds</a>."
+      ],
+      "aspect": "16 / 9"
+    },
+    {
+      "slug": "manuscript-check",
+      "title": "qevora Studio manuscript check",
+      "kind": "creative",
+      "tag": "Product film",
+      "art": {
+        "type": "clip",
+        "img": "assets/creative/manuscript-check-card.webp",
+        "video": "assets/creative/manuscript-check-card.mp4"
+      },
+      "paras": [
+        "Directed a 40-second product film for the manuscript check in <a href=\"projects/qevora-studio.html\">qevora Studio</a>. It opens on a figure full of misspelled labels, asks who will notice first, then shows the app pointing to the evidence and redrawing the chart in R from the author’s own numbers."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Storyboarding",
+        "Motion Design",
+        "Kinetic Typography",
+        "Sound Design",
+        "Product Marketing"
+      ],
+      "links": [],
+      "images": [
+        {
+          "src": "assets/creative/manuscript-check.webp",
+          "alt": "qevora Studio manuscript check film, 40 seconds",
+          "w": 1920,
+          "h": 1080,
+          "video": "assets/creative/manuscript-check.mp4",
+          "sound": true
+        }
+      ],
+      "credits": [
+        "Music: “Prelude and Action” by Kevin MacLeod (<a href=\"https://incompetech.com/\" target=\"_blank\" rel=\"noopener\">incompetech.com</a>), edited, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>.",
+        "Sounds from freesound.org, edited, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>: <a href=\"https://freesound.org/people/EminYILDIRIM/\" target=\"_blank\" rel=\"noopener\">EminYILDIRIM</a>, <a href=\"https://freesound.org/people/Halleck/\" target=\"_blank\" rel=\"noopener\">Halleck</a>, <a href=\"https://freesound.org/people/justiningo/\" target=\"_blank\" rel=\"noopener\">justiningo</a>, <a href=\"https://freesound.org/people/klankbeeld/\" target=\"_blank\" rel=\"noopener\">klankbeeld</a>, <a href=\"https://freesound.org/people/lebaston100/\" target=\"_blank\" rel=\"noopener\">lebaston100</a>, <a href=\"https://freesound.org/people/MeijstroAudio/\" target=\"_blank\" rel=\"noopener\">MeijstroAudio</a>, <a href=\"https://freesound.org/people/newlocknew/\" target=\"_blank\" rel=\"noopener\">newlocknew</a>, <a href=\"https://freesound.org/people/PanxoZerok/\" target=\"_blank\" rel=\"noopener\">PanxoZerok</a>, <a href=\"https://freesound.org/people/Vilkas_Sound/\" target=\"_blank\" rel=\"noopener\">Vilkas_Sound</a>, <a href=\"https://freesound.org/people/VlatkoBlazek/\" target=\"_blank\" rel=\"noopener\">VlatkoBlazek</a>; <a href=\"https://creativecommons.org/licenses/by/3.0/\" target=\"_blank\" rel=\"noopener\">CC BY 3.0</a>: <a href=\"https://freesound.org/people/beman87/\" target=\"_blank\" rel=\"noopener\">beman87</a>, <a href=\"https://freesound.org/people/original_sound/\" target=\"_blank\" rel=\"noopener\">original_sound</a>."
+      ],
+      "aspect": "16 / 9"
+    },
+    {
+      "slug": "icon-styles",
+      "title": "qevora icon styles",
+      "kind": "creative",
+      "tag": "Motion",
+      "art": {
+        "type": "clip",
+        "img": "assets/creative/icon-styles-card.webp",
+        "video": "assets/creative/icon-styles-card.mp4"
+      },
+      "paras": [
+        "Directed a looping study of the qevora Studio app icon in different styles, including doodles, cherry blossom, comic, blueprint, halftone and pool. The dome and three rays keep the same shape and place, so the mark stays recognizable in every one."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Icon Design",
+        "Brand Identity",
+        "Motion Design"
+      ],
+      "links": [],
+      "images": [
+        {
+          "src": "assets/creative/icon-styles.webp",
+          "alt": "The qevora Studio icon changing between styles in a loop",
+          "w": 1200,
+          "h": 1200,
+          "video": "assets/creative/icon-styles.mp4"
+        }
+      ],
+      "aspect": "1 / 1"
+    },
+    {
+      "slug": "thank-you",
+      "title": "qevora thank you",
+      "kind": "creative",
+      "tag": "Motion",
+      "art": {
+        "type": "clip",
+        "img": "assets/creative/thank-you-card.webp",
+        "video": "assets/creative/thank-you-card.mp4"
+      },
+      "paras": [
+        "Directed a six-second loop that thanks people for using qevora. The mark squashes and springs open among handwritten signatures of my name, each in a different hand.",
+        "The idea is modelled on a reference video I liked on X."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Motion Design",
+        "Lettering",
+        "Brand Identity"
+      ],
+      "links": [],
+      "images": [
+        {
+          "src": "assets/creative/thank-you.webp",
+          "alt": "Thanks for using qevora, a looping animation surrounded by signatures",
+          "w": 1080,
+          "h": 1080,
+          "video": "assets/creative/thank-you.mp4"
+        }
+      ],
+      "aspect": "1 / 1"
+    },
+    {
+      "slug": "jantar-mantar",
+      "title": "Reading the sky in stone",
+      "kind": "creative",
+      "tag": "Campaign",
+      "art": {
+        "type": "cover",
+        "img": "assets/creative/jantar-mantar.webp"
+      },
+      "paras": [
+        "At Jaipur’s Jantar Mantar, a shadow becomes a reading because the stone gives it context. qevora’s mark takes its shape from that instrument.",
+        "Directed a campaign image that puts the instrument, a diagram of how it is read, and the mark side by side. The scene is generated, not a photograph."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Brand Storytelling",
+        "Image Direction",
+        "Layout"
+      ],
+      "links": [],
+      "images": [
+        {
+          "src": "assets/creative/jantar-mantar.webp",
+          "alt": "Reading the sky in stone: a stone bowl instrument at Jantar Mantar beside a diagram and the qevora mark",
+          "w": 1670,
+          "h": 941
+        }
+      ],
+      "aspect": "1670 / 941"
+    },
+    {
+      "slug": "q-monogram",
+      "title": "qevora Q monogram",
+      "kind": "creative",
+      "tag": "Logo",
+      "art": {
+        "type": "cover",
+        "img": "assets/creative/q-monogram.webp"
+      },
+      "paras": [
+        "Directed a dimensional monogram for qevora: a glossy orange Q with a ring and a single dot, set on black."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Logo Design",
+        "3D Look",
+        "Brand Identity"
+      ],
+      "links": [],
+      "images": [
+        {
+          "src": "assets/creative/q-monogram.webp",
+          "alt": "Glossy orange letter Q with a ring and a dot on black",
+          "w": 1410,
+          "h": 1116
+        }
+      ],
+      "aspect": "1410 / 1116"
+    },
+    {
+      "slug": "qevora-crest",
+      "title": "qevora crest",
+      "kind": "creative",
+      "tag": "Logo",
+      "art": {
+        "type": "cover",
+        "img": "assets/creative/qevora-crest.webp"
+      },
+      "paras": [
+        "Directed a crest for qevora that sets a griffin into the letter Q, in one color, with the name below it."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Logo Design",
+        "Emblem Design",
+        "Brand Identity"
+      ],
+      "links": [],
+      "images": [
+        {
+          "src": "assets/creative/qevora-crest.webp",
+          "alt": "Orange griffin crest in the shape of a Q above the word qevora on black",
+          "w": 1566,
+          "h": 1004
+        }
+      ],
+      "aspect": "1566 / 1004"
+    },
+    {
+      "slug": "tennis-ball",
+      "title": "qevora tennis ball",
+      "kind": "creative",
+      "tag": "Merch",
+      "art": {
+        "type": "cover",
+        "img": "assets/creative/tennis-ball.webp"
+      },
+      "paras": [
+        "Directed a merch concept: a felt tennis ball in qevora orange, printed with the web address."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Merch Design",
+        "Product Visualization",
+        "Brand Identity"
+      ],
+      "links": [],
+      "images": [
+        {
+          "src": "assets/creative/tennis-ball.webp",
+          "alt": "Orange felt tennis ball printed with qevora.dev on black",
+          "w": 1276,
+          "h": 1233
+        }
+      ],
+      "aspect": "1276 / 1233"
     }
   ],
   "experience": [

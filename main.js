@@ -63,7 +63,11 @@ const feed = $('#feed');
 if (feed) {
   const cards = $$('.card', feed), tabs = $$('[data-tab]'), line = $('.underline'), narrow = matchMedia('(max-width: 640px)');
   const cols = [0, 1].map(() => Object.assign(document.createElement('div'), { className: 'col' }));
-  const show = { featured: c => 'featured' in c.dataset, projects: c => c.dataset.kind === 'project', research: c => c.dataset.kind === 'research' };
+  const show = { featured: c => 'featured' in c.dataset, projects: c => c.dataset.kind === 'project', research: c => c.dataset.kind === 'research', creative: c => c.dataset.kind === 'creative' };
+  // Short silent previews play only while their card is on screen, and stay still for reduced motion.
+  const clips = $$('.art-clip video', feed), eye = new IntersectionObserver(l => l.forEach(({ target: v, isIntersecting: on }) => { if (on && !still.matches) v.play().catch(() => {}); else v.pause(); }), { threshold: .25 });
+  const watch = () => clips.forEach(v => { v.muted = true; eye.unobserve(v); eye.observe(v); }); // moving a card pauses its video, so look again
+  still.addEventListener('change', watch, { signal }); signal.addEventListener('abort', () => eye.disconnect());
   let tab = 'featured';
   function lay(animate) {
     const list = cards.filter(show[tab]), tall = [0, 0], use = narrow.matches ? 1 : 2;
@@ -72,7 +76,7 @@ if (feed) {
       const [w, h] = $('.art', card).style.aspectRatio.split('/').map(Number), k = use === 1 || tall[0] <= tall[1] ? 0 : 1;
       tall[k] += h / w; card.style.setProperty('--n', n); card.classList.toggle('in', !!animate); cols[k].append(card);
     });
-    feed.classList.add('cols'); feed.replaceChildren(...cols.slice(0, use));
+    feed.classList.add('cols'); feed.replaceChildren(...cols.slice(0, use)); watch();
   }
   function under() { const b = tabs.find(b => b.dataset.tab === tab); line.style.transform = `translateX(${b.offsetLeft}px) scaleX(${b.offsetWidth})`; }
   function pick(name, animate = true) { tab = name; tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab)); under(); lay(animate); }
@@ -112,6 +116,15 @@ if (shots.length && window.HTMLDialogElement) {
   box.addEventListener('cancel', e => { e.preventDefault(); close(); });
   box.addEventListener('keydown', e => { if (e.key === 'ArrowRight') set(at + 1); if (e.key === 'ArrowLeft') set(at - 1); });
 }
+
+// ── Films with sound: they start silent and loop; the button turns the sound on ─
+$$('.player').forEach(d => {
+  const v = $('video', d), b = $('.sound', d); v.muted = true; b.hidden = false;
+  if (still.matches) { v.autoplay = false; v.pause(); } else v.play().catch(() => {});
+  const mark = () => { const on = !v.muted && v.volume > 0; b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'Sound on' : 'Sound off'; };
+  v.addEventListener('volumechange', mark); // also follows the player's own mute control
+  b.addEventListener('click', () => { v.muted = !v.muted; if (!v.muted) { if (!v.volume) v.volume = 1; v.play().catch(() => {}); } mark(); });
+});
 
 // ── Looping video: click to pause or play; starts still for people who prefer less motion ─
 $$('.film').forEach(b => {
