@@ -969,6 +969,35 @@
       "aspect": "1670 / 941"
     },
     {
+      "slug": "qu-logo",
+      "title": "qu logo",
+      "kind": "creative",
+      "tag": "Logo",
+      "art": {
+        "type": "cover",
+        "img": "assets/creative/qu-logo.webp"
+      },
+      "paras": [
+        "Directed the logo for qu, the research assistant inside <a href=\"projects/qevora-studio.html\">qevora Studio</a>. It keeps the orange dome and three rays from the qevora mark and pairs them with a short black wordmark, so qu reads as part of the same family."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Logo Design",
+        "Typography",
+        "Brand Identity"
+      ],
+      "links": [],
+      "images": [
+        {
+          "src": "assets/creative/qu-logo.webp",
+          "alt": "qu logo: an orange dome with three rays beside the word qu in black",
+          "w": 1600,
+          "h": 1000
+        }
+      ],
+      "aspect": "1600 / 1000"
+    },
+    {
       "slug": "q-monogram",
       "title": "qevora Q monogram",
       "kind": "creative",
