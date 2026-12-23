@@ -130,9 +130,9 @@ h1 { font-size: 18px; line-height: 1.4; }
 .sound { position: absolute; top: 16px; right: 16px; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 99px; background: var(--accent); color: var(--text); font-size: 15px; font-weight: 400; } .sound[hidden] { display: none; }
 .sound[aria-pressed="false"] svg:nth-of-type(2), .sound[aria-pressed="true"] svg:first-of-type { display: none; }
 .controls { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 4px; height: 48px; padding: 0 8px; background: #1a1a1acc; color: #fff; cursor: default; transition: opacity .25s, visibility .25s; }
-.controls button { flex: none; display: grid; place-items: center; width: 40px; height: 48px; color: #fff; } .controls button:hover, .controls button:active { color: #5aa9ff; } .controls button[hidden] { display: none; }
-.controls :focus-visible { outline: 2px solid #48b5f5; outline-offset: -4px; border-radius: 8px; }
-.controls input { --p: 0; --on: #48b5f5; -webkit-appearance: none; appearance: none; flex: 1 1 0; width: 0; min-width: 0; height: 48px; margin: 0 6px; background: linear-gradient(var(--on), var(--on)) 0 50% / calc(7px + (100% - 14px) * var(--p)) 5px no-repeat, linear-gradient(#ffffff40, #ffffff40) 0 50% / 100% 5px no-repeat; cursor: pointer; }
+.controls button { flex: none; display: grid; place-items: center; width: 40px; height: 48px; color: #fff; } .controls button:hover, .controls button:active { color: var(--accent); } .controls button[hidden] { display: none; }
+.controls :focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 8px; }
+.controls input { --p: 0; --on: var(--accent); -webkit-appearance: none; appearance: none; flex: 1 1 0; width: 0; min-width: 0; height: 48px; margin: 0 6px; background: linear-gradient(var(--on), var(--on)) 0 50% / calc(7px + (100% - 14px) * var(--p)) 5px no-repeat, linear-gradient(#ffffff40, #ffffff40) 0 50% / 100% 5px no-repeat; cursor: pointer; }
 .controls input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
 .controls input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
 .controls .c-vol { --on: #fff; flex: 0 0 60px; } @media (hover: none) { .controls .c-vol { display: none; } } /* phones use their own volume buttons */
