@@ -1225,6 +1225,109 @@
       "aspect": "1 / 1"
     },
     {
+      "slug": "launch-cards",
+      "title": "qevora launch cards",
+      "kind": "creative",
+      "tag": "Brand concept",
+      "art": {
+        "type": "cover",
+        "img": "assets/creative/launch-card.webp"
+      },
+      "paras": [
+        "Directed a set of four launch cards for qevora: the logo, a raise announcement, a staff badge and a hiring post. Leaves, a tree and my own photo are all built from the same small family of dots, in qevora orange and cream.",
+        "These are design concepts. The $21M raise and the open roles are sample copy, not announcements. The layout and style are modelled on a set of brand cards for Autumn."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Brand Identity",
+        "Generative Graphics",
+        "3D Rendering",
+        "Typography"
+      ],
+      "links": [],
+      "images": [
+        {
+          "src": "assets/creative/launch-logo.webp",
+          "alt": "White qevora logo on orange, framed by maple leaves made of dots",
+          "w": 1200,
+          "h": 1696
+        },
+        {
+          "src": "assets/creative/launch-raised.webp",
+          "alt": "Concept card reading We just raised $21M above a dotted autumn tree",
+          "w": 1200,
+          "h": 1696
+        },
+        {
+          "src": "assets/creative/launch-badge.webp",
+          "alt": "Orange staff badge for Jace E. Roman, Founder, with a dotted portrait, on a metal clip",
+          "w": 1200,
+          "h": 1696
+        },
+        {
+          "src": "assets/creative/launch-hiring.webp",
+          "alt": "Concept card reading We are hiring: Software Engineer, Security Engineer, Product Designer",
+          "w": 1200,
+          "h": 1696
+        }
+      ],
+      "aspect": "1200 / 1688"
+    },
+    {
+      "slug": "atomoly-cards",
+      "title": "Atomoly launch cards",
+      "kind": "creative",
+      "tag": "Brand concept",
+      "art": {
+        "type": "cover",
+        "img": "assets/creative/atomoly-cards-card.webp"
+      },
+      "paras": [
+        "Directed a set of four crayon-drawn cards for <a href=\"projects/atomoly.html\">Atomoly</a>, the forearm wearable I’m designing. Each one turns a sense into an object: a compass for north, a kettle for heat, a lighthouse for light, and a machine that turns them all into taps.",
+        "Atomoly is still a design, and no working unit exists yet. The layout and drawing style are modelled on a set of brand cards for Threadline. The drawings are new."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Illustration",
+        "Brand Identity",
+        "Generative Graphics",
+        "Copywriting"
+      ],
+      "links": [
+        [
+          "Visit atomoly.qevora.dev",
+          "https://atomoly.qevora.dev/"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/creative/atomoly-cards-tagline.webp",
+          "alt": "Feel what your eyes can’t see: crayon drawings of a compass, a kettle and the Atomoly wearable on black",
+          "w": 1200,
+          "h": 1696
+        },
+        {
+          "src": "assets/creative/atomoly-cards-warm.webp",
+          "alt": "Warm thing, left side: an orange crayon drawing of a kettle steaming on a stove",
+          "w": 1200,
+          "h": 1696
+        },
+        {
+          "src": "assets/creative/atomoly-cards-lighthouse.webp",
+          "alt": "A blue crayon drawing of a lighthouse, birds and a moon above a note that Atomoly is still a design",
+          "w": 1200,
+          "h": 1696
+        },
+        {
+          "src": "assets/creative/atomoly-cards-logo.webp",
+          "alt": "The Atomoly logo above an orange crayon drawing of a machine labelled Senses, with four touch pads",
+          "w": 1200,
+          "h": 1696
+        }
+      ],
+      "aspect": "1200 / 1688"
+    },
+    {
       "slug": "founder-message",
       "title": "Message from Founder",
       "kind": "creative",
