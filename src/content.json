@@ -1382,6 +1382,78 @@
       "aspect": "1200 / 1688"
     },
     {
+      "slug": "atomoly-board",
+      "title": "atomoly brand board",
+      "kind": "creative",
+      "tag": "Brand concept",
+      "art": {
+        "type": "cover",
+        "img": "assets/creative/atomoly-board-card.webp"
+      },
+      "paras": [
+        "Directed a six-panel brand board for <a href=\"projects/atomoly.html\">atomoly</a>, the forearm wearable I’m designing: a logo, posters, a device drawing, a social profile, tiles and a cap. The circuit art starts from the device’s own 3D model and is etched into a small set of colors. The guy in the cap is drawn from scratch.",
+        "These are design concepts. The social profile and its numbers are sample content, the cap isn’t for sale, and no working unit exists yet. The layout and style are modelled on a brand board for BoardRepo."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Brand Identity",
+        "Illustration",
+        "3D Rendering",
+        "Generative Graphics"
+      ],
+      "links": [
+        [
+          "Visit atomoly.qevora.dev",
+          "https://atomoly.qevora.dev/"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/creative/atomoly-board-card.webp",
+          "alt": "The full atomoly brand board: six panels with the logo, posters, device drawing, social profile, tiles and cap",
+          "w": 1400,
+          "h": 1204
+        },
+        {
+          "src": "assets/creative/atomoly-board-logo.webp",
+          "alt": "White atomoly logo on a dark chip, surrounded by an etched circuit board in indigo, mint, pink and orange",
+          "w": 1600,
+          "h": 899
+        },
+        {
+          "src": "assets/creative/atomoly-board-posters.webp",
+          "alt": "Three atomoly posters: Sense what you miss, Feel it on your arm, and Small boards, big senses",
+          "w": 1600,
+          "h": 899
+        },
+        {
+          "src": "assets/creative/atomoly-board-senses.webp",
+          "alt": "Etched drawing of the atomoly wearable beside the headline Built for your senses",
+          "w": 1600,
+          "h": 899
+        },
+        {
+          "src": "assets/creative/atomoly-board-profile.webp",
+          "alt": "Concept social profile for atomoly with an etched banner and a rainbow ring icon",
+          "w": 1600,
+          "h": 899
+        },
+        {
+          "src": "assets/creative/atomoly-board-tiles.webp",
+          "alt": "Three etched circuit tiles: Where senses live, Feel heat in the dark, and No camera, no mic",
+          "w": 1600,
+          "h": 899
+        },
+        {
+          "src": "assets/creative/atomoly-board-cap.webp",
+          "alt": "Drawing of a man with brown skin in a black tee, tipping an indigo atomoly cap",
+          "w": 1600,
+          "h": 899
+        }
+      ],
+      "aspect": "1400 / 1204"
+    },
+    {
       "slug": "founder-message",
       "title": "Message from Founder",
       "kind": "creative",
