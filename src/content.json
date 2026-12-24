@@ -1391,6 +1391,45 @@
         "Music: “Swish Swed” by Arulo, from Mixkit. Names, hours and facilities on screen are made up."
       ],
       "aspect": "16 / 9"
+    },
+    {
+      "slug": "atomoly-trailer",
+      "title": "Atomoly trailer",
+      "short": "Atomoly trailer",
+      "kind": "creative",
+      "tag": "Trailer",
+      "art": {
+        "type": "clip",
+        "img": "assets/creative/atomoly-trailer-card.webp",
+        "video": "assets/creative/atomoly-trailer-card.mp4"
+      },
+      "paras": [
+        "Directed a 52-second trailer for Atomoly, a forearm wearable I’m designing to turn heat, light, motion and north into touch. It asks four questions about things people can’t sense, then takes the device apart to show what’s inside.",
+        "The device is my own CAD model, rendered and animated for the film. It’s still a design: no working unit exists yet. The sensor pictures are illustrations, and the pacing and type style come from an Anthropic film."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Motion Design",
+        "3D Rendering",
+        "CAD",
+        "Sound Design"
+      ],
+      "links": [],
+      "images": [
+        {
+          "src": "assets/creative/atomoly-trailer.webp",
+          "alt": "Atomoly trailer, 52 seconds",
+          "w": 1920,
+          "h": 1080,
+          "video": "assets/creative/atomoly-trailer.mp4",
+          "sound": true
+        }
+      ],
+      "credits": [
+        "Music: Push by Alex-Productions <a href=\"https://onsound.eu/\" target=\"_blank\" rel=\"noopener\">onsound.eu</a> | Royalty Free Music by <a href=\"https://www.free-stock-music.com\" target=\"_blank\" rel=\"noopener\">free-stock-music.com</a> | Creative Commons / Attribution 3.0 Unported License <a href=\"https://creativecommons.org/licenses/by/3.0/deed.en_US\" target=\"_blank\" rel=\"noopener\">(CC BY 3.0)</a>. Cut and mixed for this film, with “Drawing the Sky” from Mixkit in the opening and ending.",
+        "Stock clips: <a href=\"https://mixkit.co/\" target=\"_blank\" rel=\"noopener\">Mixkit</a>, used in a personal, non-commercial project. Space footage: NASA. Sound effects: Freesound (CC0) and huashu-design (MIT)."
+      ],
+      "aspect": "16 / 9"
     }
   ],
   "experience": [
