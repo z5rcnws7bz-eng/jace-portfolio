@@ -7,7 +7,7 @@ const root = new URL('../', import.meta.url);
 const read = p => readFileSync(new URL(p, root), 'utf8');
 const { items, experience } = JSON.parse(read('src/content.json'));
 const SITE = 'https://z5rcnws7bz-eng.github.io/jace-portfolio/';
-const DESC = 'Jace E. Roman is a Temple University student, computational researcher, and founder of qevora.';
+const DESC = 'Jace E. Roman is a Temple University student, computational researcher, and founder of qevora and atomoly.';
 const v = p => createHash('sha1').update(read(p)).digest('hex').slice(0, 8);
 const esc = s => s.replace(/&(?!\w+;)/g, '&amp;').replace(/"/g, '&quot;');
 const strip = s => s.replace(/<[^>]+>/g, '');
