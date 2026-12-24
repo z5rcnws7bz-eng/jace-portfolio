@@ -983,6 +983,40 @@
       "aspect": "1 / 1"
     },
     {
+      "slug": "founder-message",
+      "title": "Message from Founder",
+      "kind": "creative",
+      "tag": "Web design",
+      "art": {
+        "type": "cover",
+        "img": "assets/creative/founder-message.webp"
+      },
+      "paras": [
+        "Directed the founder’s welcome on <a href=\"https://qevora.dev/#founder\">qevora.dev</a>: the signature film loops on top, with a thank-you note to everyone who has supported qevora centered underneath."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Web Design",
+        "Motion Design",
+        "Brand Identity"
+      ],
+      "links": [
+        [
+          "See it live",
+          "https://qevora.dev/#founder"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/creative/founder-message.webp",
+          "alt": "Message from Founder on qevora.dev: a bell among hand-drawn Jace Roman signatures, above a welcome and thank-you note",
+          "w": 1036,
+          "h": 1488
+        }
+      ],
+      "aspect": "1036 / 1488"
+    },
+    {
       "slug": "jantar-mantar",
       "title": "Reading the sky in stone",
       "kind": "creative",
