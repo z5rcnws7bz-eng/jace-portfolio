@@ -1337,7 +1337,7 @@
         "img": "assets/creative/atomoly-rainbow-card.webp"
       },
       "paras": [
-        "Directed a second set of cards for <a href=\"projects/atomoly.html\">Atomoly</a>, the forearm wearable I’m designing: the logo, a raise announcement, a staff badge and a hiring post. The colors run in the same order as the ring in the logo, and the tree, leaves and portrait are built from dots.",
+        "Directed a second set of cards for <a href=\"projects/atomoly.html\">Atomoly</a>, the forearm wearable I’m designing: the logo, a raise announcement, a staff badge and a hiring post. The colors run in the same order as the ring in the logo, and the atoms, tree and portrait are built from dots.",
         "These are design concepts. The $44M raise and the open roles are sample copy, not announcements, and no working unit exists yet. The layout and style are modelled on a set of brand cards for Autumn."
       ],
       "stack": [
@@ -1356,7 +1356,7 @@
       "images": [
         {
           "src": "assets/creative/atomoly-rainbow-logo.webp",
-          "alt": "White Atomoly logo on a rainbow gradient, framed by maple leaves made of dots",
+          "alt": "White Atomoly logo on a rainbow gradient, framed by atoms made of dots",
           "w": 1200,
           "h": 1696
         },
