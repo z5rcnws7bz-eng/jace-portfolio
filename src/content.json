@@ -761,6 +761,61 @@
       "aspect": "1 / 1"
     },
     {
+      "slug": "atomoly",
+      "title": "Atomoly",
+      "kind": "project",
+      "tag": "Wearable",
+      "art": {
+        "type": "cover",
+        "img": "assets/atomoly/device.webp"
+      },
+      "paras": [
+        "A forearm wearable I’m designing to pick up things people can’t sense, like heat in the dark, UV, faint vibration and north, and turn them into taps you can learn to read. It has no camera and no microphone.",
+        "Modeled the first version in CAD, from the shell and strap to the boards inside, and checked that everything fits. It’s still a design: nothing has been printed, wired or worn yet.",
+        "Built the website too, with moving blossoms and a small demo for each sense, and directed the <a href=\"projects/atomoly-trailer.html\">trailer</a>."
+      ],
+      "stack": [
+        "Product Design",
+        "Computer-Aided Design (CAD)",
+        "Sensor Integration",
+        "Haptics",
+        "Blender",
+        "WebGL",
+        "JavaScript",
+        "Cloudflare Workers"
+      ],
+      "links": [
+        [
+          "Visit atomoly.qevora.dev",
+          "https://atomoly.qevora.dev/"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/atomoly/home.webp",
+          "alt": "Atomoly website home page: orange blossoms over cream, with the headline Sense the world. Feel the rest.",
+          "w": 1800,
+          "h": 1125
+        },
+        {
+          "src": "assets/atomoly/device.webp",
+          "alt": "Render of the Atomoly forearm unit with its strap and orange touch points",
+          "w": 1800,
+          "h": 1260
+        },
+        {
+          "src": "assets/atomoly/heat.webp",
+          "alt": "Heat demo on the website: a warm spot on an 8 by 8 grid and the touch points it would tap",
+          "w": 1800,
+          "h": 1260
+        }
+      ],
+      "aspect": "4 / 3",
+      "credits": [
+        "Device pictures are renders of the CAD model. The website’s layout and blossom artwork are adapted from the Runcycle hero."
+      ]
+    },
+    {
       "slug": "hemodyn-ai",
       "title": "HemoDyn-AI",
       "kind": "project",
@@ -1404,7 +1459,7 @@
         "video": "assets/creative/atomoly-trailer-card.mp4"
       },
       "paras": [
-        "Directed a 52-second trailer for Atomoly, a forearm wearable I’m designing to turn heat, light, motion and north into touch. It asks four questions about things people can’t sense, then takes the device apart to show what’s inside.",
+        "Directed a 52-second trailer for <a href=\"projects/atomoly.html\">Atomoly</a>, a forearm wearable I’m designing to turn heat, light, motion and north into touch. It asks four questions about things people can’t sense, then takes the device apart to show what’s inside.",
         "The device is my own CAD model, rendered and animated for the film. It’s still a design: no working unit exists yet. The sensor pictures are illustrations, and the pacing and type style come from an Anthropic film."
       ],
       "stack": [
@@ -1414,7 +1469,12 @@
         "CAD",
         "Sound Design"
       ],
-      "links": [],
+      "links": [
+        [
+          "Visit atomoly.qevora.dev",
+          "https://atomoly.qevora.dev/"
+        ]
+      ],
       "images": [
         {
           "src": "assets/creative/atomoly-trailer.webp",
