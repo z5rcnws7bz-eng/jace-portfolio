@@ -574,6 +574,193 @@
       "aspect": "1 / 1"
     },
     {
+      "slug": "boolean-identifiability",
+      "title": "Identifiability from Partition Information in Finite Boolean Dynamical Systems",
+      "short": "Boolean network identifiability",
+      "kind": "research",
+      "tag": "Math theory",
+      "art": {
+        "type": "sheets",
+        "imgs": [
+          "assets/research/boolean-identifiability/3.webp?v=e33cd231b5a2",
+          "assets/research/boolean-identifiability/2.webp?v=e33cd231b5a2",
+          "assets/research/boolean-identifiability/1.webp?v=e33cd231b5a2"
+        ]
+      },
+      "paras": [
+        "Asks what mutual information across every split of a Boolean network can reveal about how the network is wired and how it behaves. Two different reversible networks can share exactly the same information at every time step, yet one conditional measurement per input–output pair recovers the full wiring.",
+        "The complete paper, with proofs, appendices, exact enumeration of the small cases, and Lean checks of the key examples. Version 0.3, December 2026."
+      ],
+      "stack": [
+        "Discrete Mathematics",
+        "Information Theory",
+        "Linear Algebra over F₂",
+        "Python",
+        "Lean 4",
+        "Reproducibility"
+      ],
+      "links": [
+        [
+          "Proofs and code",
+          "https://github.com/z5rcnws7bz-eng/axioma"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/research/boolean-identifiability/1.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 1 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/2.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 2 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/3.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 3 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/4.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 4 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/5.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 5 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/6.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 6 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/7.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 7 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/8.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 8 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/9.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 9 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/10.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 10 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/11.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 11 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/12.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 12 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/13.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 13 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/14.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 14 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/15.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 15 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/16.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 16 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/17.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 17 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/18.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 18 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/19.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 19 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/20.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 20 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/21.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 21 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/22.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 22 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/23.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 23 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/24.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 24 of 25",
+          "w": 1120,
+          "h": 1450
+        },
+        {
+          "src": "assets/research/boolean-identifiability/25.webp?v=e33cd231b5a2",
+          "alt": "Boolean network identifiability manuscript, page 25 of 25",
+          "w": 1120,
+          "h": 1450
+        }
+      ],
+      "pdf": "assets/research/boolean-identifiability.pdf?v=e33cd231b5a2",
+      "aspect": "1 / 1"
+    },
+    {
       "slug": "hemodyn-ai",
       "title": "HemoDyn-AI",
       "kind": "project",
