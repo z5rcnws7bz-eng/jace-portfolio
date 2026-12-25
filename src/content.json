@@ -800,21 +800,21 @@
     },
     {
       "slug": "atomoly-heat",
-      "title": "Feeling Heat Before Touch: Computational Feasibility of Thermal-to-Vibrotactile Direction Cues",
+      "title": "Feeling Heat Before Touch: Computational Feasibility of Thermal-to-Vibrotactile Direction Cues (v2)",
       "short": "Feeling Heat Before Touch",
       "kind": "research",
       "tag": "Wearable sensing",
       "art": {
         "type": "sheets",
         "imgs": [
-          "assets/research/atomoly-heat/3.webp?v=c226ff548bcb",
-          "assets/research/atomoly-heat/2.webp?v=c226ff548bcb",
-          "assets/research/atomoly-heat/1.webp?v=c226ff548bcb"
+          "assets/research/atomoly-heat/3.webp?v=8f1e61e0cc90",
+          "assets/research/atomoly-heat/2.webp?v=8f1e61e0cc90",
+          "assets/research/atomoly-heat/1.webp?v=8f1e61e0cc90"
         ]
       },
       "paras": [
-        "Atomoly explores whether a forearm wearable can turn the direction of a warm object into a tactile cue. This computational study compares three ways to read an 8 × 8 infrared array and select one of four motor commands.",
-        "Grouping warm pixels improved direction cues near sector boundaries. Rejecting isolated pixels came at the cost of missing weak targets, and changing background gradients still caused false cues. The paper uses synthetic trials and lays out the next bench tests."
+        "Atomoly explores whether a forearm wearable can turn the direction of a warm object into a tactile cue. This computational study compares five ways to read an 8 × 8 infrared array and select one of four motor commands.",
+        "The revised simulation tests wrist motion, a gradual approach, and nearby competing heat sources. It also evaluates detectors that estimate the background from each frame without a static reference. The paper reports synthetic trials and outlines the next bench tests."
       ],
       "stack": [
         "Thermal Sensing",
@@ -831,31 +831,31 @@
       ],
       "images": [
         {
-          "src": "assets/research/atomoly-heat/1.webp?v=c226ff548bcb",
+          "src": "assets/research/atomoly-heat/1.webp?v=8f1e61e0cc90",
           "alt": "Feeling Heat Before Touch manuscript, page 1 of 4",
           "w": 1120,
           "h": 1450
         },
         {
-          "src": "assets/research/atomoly-heat/2.webp?v=c226ff548bcb",
+          "src": "assets/research/atomoly-heat/2.webp?v=8f1e61e0cc90",
           "alt": "Feeling Heat Before Touch manuscript, page 2 of 4",
           "w": 1120,
           "h": 1450
         },
         {
-          "src": "assets/research/atomoly-heat/3.webp?v=c226ff548bcb",
+          "src": "assets/research/atomoly-heat/3.webp?v=8f1e61e0cc90",
           "alt": "Feeling Heat Before Touch manuscript, page 3 of 4",
           "w": 1120,
           "h": 1450
         },
         {
-          "src": "assets/research/atomoly-heat/4.webp?v=c226ff548bcb",
+          "src": "assets/research/atomoly-heat/4.webp?v=8f1e61e0cc90",
           "alt": "Feeling Heat Before Touch manuscript, page 4 of 4",
           "w": 1120,
           "h": 1450
         }
       ],
-      "pdf": "assets/research/atomoly-heat.pdf?v=c226ff548bcb",
+      "pdf": "assets/research/atomoly-heat.pdf?v=8f1e61e0cc90",
       "aspect": "1 / 1"
     },
     {
