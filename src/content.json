@@ -1,6 +1,46 @@
 {
   "items": [
     {
+      "slug": "match-cut",
+      "title": "qevora match cut trailer",
+      "kind": "creative",
+      "tag": "Trailer",
+      "art": {
+        "type": "clip",
+        "img": "assets/creative/match-cut-card.webp",
+        "video": "assets/creative/match-cut-card.mp4"
+      },
+      "paras": [
+        "Directed a 15-second trailer in which one curved horizon never moves while everything on it changes: tissue, a fingerprint, a leaf, a gauge, a radar screen and, at the end, a brain scan with the qevora mark rising over it.",
+        "The match cut idea is modelled on a film for Claude. Most of the scenes are drawn in code, and the score is built from single recorded sounds."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Motion Design",
+        "Match Cutting",
+        "Sound Design",
+        "Generative Graphics"
+      ],
+      "links": [],
+      "images": [
+        {
+          "src": "assets/creative/match-cut.webp",
+          "alt": "qevora match cut trailer, 15 seconds",
+          "w": 1920,
+          "h": 1080,
+          "video": "assets/creative/match-cut.mp4",
+          "sound": true
+        }
+      ],
+      "credits": [
+        "Microscopy from Wellcome Collection, edited, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>: <a href=\"https://wellcomecollection.org/works/rrdtjtzr\" target=\"_blank\" rel=\"noopener\">Rabbit cerebellum</a> and <a href=\"https://wellcomecollection.org/works/b549zbka\" target=\"_blank\" rel=\"noopener\">Stomach from a neonatal dog, longitudinal section</a>, David Linstead.",
+        "Sounds from freesound.org, edited, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>: <a href=\"https://freesound.org/people/Halleck/\" target=\"_blank\" rel=\"noopener\">Halleck</a>, <a href=\"https://freesound.org/people/LoafDV/\" target=\"_blank\" rel=\"noopener\">LoafDV</a>, <a href=\"https://freesound.org/people/MattRuthSound/\" target=\"_blank\" rel=\"noopener\">MattRuthSound</a>, <a href=\"https://freesound.org/people/MeijstroAudio/\" target=\"_blank\" rel=\"noopener\">MeijstroAudio</a>, <a href=\"https://freesound.org/people/Vilkas_Sound/\" target=\"_blank\" rel=\"noopener\">Vilkas_Sound</a>, <a href=\"https://freesound.org/people/VlatkoBlazek/\" target=\"_blank\" rel=\"noopener\">VlatkoBlazek</a>, <a href=\"https://freesound.org/people/mokasza/\" target=\"_blank\" rel=\"noopener\">mokasza</a>, <a href=\"https://freesound.org/people/xserra/\" target=\"_blank\" rel=\"noopener\">xserra</a>, <a href=\"https://freesound.org/people/zenosounds/\" target=\"_blank\" rel=\"noopener\">zenosounds</a>."
+      ],
+      "aspect": "16 / 9",
+      "featured": true,
+      "pin": true
+    },
+    {
       "slug": "bei-go",
       "title": "BEI Go",
       "kind": "project",
@@ -61,8 +101,6 @@
           "h": 1549
         }
       ],
-      "featured": true,
-      "pin": true,
       "aspect": "1 / 1"
     },
     {
@@ -1044,44 +1082,6 @@
       ],
       "credits": [
         "Music and sound effects: from the Strawberry browser ad. They belong to their owners and are not my work."
-      ],
-      "aspect": "16 / 9"
-    },
-    {
-      "slug": "match-cut",
-      "title": "qevora match cut trailer",
-      "kind": "creative",
-      "tag": "Trailer",
-      "art": {
-        "type": "clip",
-        "img": "assets/creative/match-cut-card.webp",
-        "video": "assets/creative/match-cut-card.mp4"
-      },
-      "paras": [
-        "Directed a 15-second trailer in which one curved horizon never moves while everything on it changes: tissue, a fingerprint, a leaf, a gauge, a radar screen and, at the end, a brain scan with the qevora mark rising over it.",
-        "The match cut idea is modelled on a film for Claude. Most of the scenes are drawn in code, and the score is built from single recorded sounds."
-      ],
-      "stack": [
-        "Creative Direction",
-        "Motion Design",
-        "Match Cutting",
-        "Sound Design",
-        "Generative Graphics"
-      ],
-      "links": [],
-      "images": [
-        {
-          "src": "assets/creative/match-cut.webp",
-          "alt": "qevora match cut trailer, 15 seconds",
-          "w": 1920,
-          "h": 1080,
-          "video": "assets/creative/match-cut.mp4",
-          "sound": true
-        }
-      ],
-      "credits": [
-        "Microscopy from Wellcome Collection, edited, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>: <a href=\"https://wellcomecollection.org/works/rrdtjtzr\" target=\"_blank\" rel=\"noopener\">Rabbit cerebellum</a> and <a href=\"https://wellcomecollection.org/works/b549zbka\" target=\"_blank\" rel=\"noopener\">Stomach from a neonatal dog, longitudinal section</a>, David Linstead.",
-        "Sounds from freesound.org, edited, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>: <a href=\"https://freesound.org/people/Halleck/\" target=\"_blank\" rel=\"noopener\">Halleck</a>, <a href=\"https://freesound.org/people/LoafDV/\" target=\"_blank\" rel=\"noopener\">LoafDV</a>, <a href=\"https://freesound.org/people/MattRuthSound/\" target=\"_blank\" rel=\"noopener\">MattRuthSound</a>, <a href=\"https://freesound.org/people/MeijstroAudio/\" target=\"_blank\" rel=\"noopener\">MeijstroAudio</a>, <a href=\"https://freesound.org/people/Vilkas_Sound/\" target=\"_blank\" rel=\"noopener\">Vilkas_Sound</a>, <a href=\"https://freesound.org/people/VlatkoBlazek/\" target=\"_blank\" rel=\"noopener\">VlatkoBlazek</a>, <a href=\"https://freesound.org/people/mokasza/\" target=\"_blank\" rel=\"noopener\">mokasza</a>, <a href=\"https://freesound.org/people/xserra/\" target=\"_blank\" rel=\"noopener\">xserra</a>, <a href=\"https://freesound.org/people/zenosounds/\" target=\"_blank\" rel=\"noopener\">zenosounds</a>."
       ],
       "aspect": "16 / 9"
     },
