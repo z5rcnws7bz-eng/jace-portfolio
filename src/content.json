@@ -1049,6 +1049,38 @@
       "aspect": "4 / 3"
     },
     {
+      "slug": "qevora-research",
+      "title": "qevora research intro",
+      "kind": "creative",
+      "tag": "Motion",
+      "art": {
+        "type": "clip",
+        "img": "assets/creative/qevora-research-card.webp",
+        "video": "assets/creative/qevora-research-card.mp4"
+      },
+      "paras": [
+        "Directed a looping intro for qevora research. The letters start fat and squished together, spread apart, and a slow wave of qevora orange rolls through them from left to right.",
+        "The motion and garden setting are modelled on a logo animation for Conduit. The background is an original scene painted in code, and the type is Quicksand."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Motion Design",
+        "Brand Identity",
+        "Generative Graphics"
+      ],
+      "links": [],
+      "images": [
+        {
+          "src": "assets/creative/qevora-research.webp",
+          "alt": "qevora research intro, a looping logo animation over a blurred garden",
+          "w": 1920,
+          "h": 1080,
+          "video": "assets/creative/qevora-research.mp4"
+        }
+      ],
+      "aspect": "16 / 9"
+    },
+    {
       "slug": "atomoly-aerial",
       "title": "atomoly aerial trailer",
       "kind": "creative",
