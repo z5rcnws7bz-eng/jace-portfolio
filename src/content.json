@@ -1109,6 +1109,41 @@
       "aspect": "4 / 3"
     },
     {
+      "slug": "qevora-retro",
+      "title": "qevora retro logo",
+      "kind": "creative",
+      "tag": "Logo",
+      "art": {
+        "type": "cover",
+        "img": "assets/creative/qevora-retro-card.webp"
+      },
+      "paras": [
+        "Directed a 1970s-style logo for qevora, printed in one flat orange on warm paper. The letters are chunky and lock together with thin gaps, and the q tucks into the side of the dome.",
+        "The style is modelled on an early Apple Computer letterhead. The lettering was drawn from scratch for qevora, and the dome is the qevora logo."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Logo Design",
+        "Brand Identity",
+        "Lettering"
+      ],
+      "links": [
+        [
+          "Visit qevora.dev",
+          "https://qevora.dev/"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/creative/qevora-retro.webp",
+          "alt": "qevora research inc. in chunky orange 1970s lettering beside the dome logo, on cream paper",
+          "w": 2400,
+          "h": 607
+        }
+      ],
+      "aspect": "2 / 1"
+    },
+    {
       "slug": "qevora-panels",
       "title": "qevora four panels",
       "kind": "creative",
