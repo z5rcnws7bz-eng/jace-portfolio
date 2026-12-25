@@ -1081,6 +1081,56 @@
       "aspect": "16 / 9"
     },
     {
+      "slug": "qevora-posters",
+      "title": "qevora character posters",
+      "kind": "creative",
+      "tag": "Posters",
+      "art": {
+        "type": "cover",
+        "img": "assets/creative/qevora-posters-card.webp"
+      },
+      "paras": [
+        "Directed three posters for qevora with pictures made entirely of numbers and symbols: the dome logo, a brain and a microscope. The word QEVORA is hidden inside each one, and one square on every poster is the odd color out.",
+        "The style is modelled on a poster set for Handful, which used hands. The dome, brain and microscope are original 3D models drawn in code, then turned into characters. The type is Schibsted Grotesk and JetBrains Mono."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Poster Design",
+        "Brand Identity",
+        "Generative Graphics",
+        "Typography"
+      ],
+      "links": [],
+      "images": [
+        {
+          "src": "assets/creative/qevora-posters-set.webp",
+          "alt": "Three qevora posters side by side in orange, white and neon purple",
+          "w": 2400,
+          "h": 1139
+        },
+        {
+          "src": "assets/creative/qevora-posters-rise.webp",
+          "alt": "Rise and research: the qevora dome logo made of white characters on orange",
+          "w": 1400,
+          "h": 1982
+        },
+        {
+          "src": "assets/creative/qevora-posters-mind.webp",
+          "alt": "Put your mind to it: a brain made of orange characters on white",
+          "w": 1400,
+          "h": 1982
+        },
+        {
+          "src": "assets/creative/qevora-posters-look.webp",
+          "alt": "Take a closer look: a microscope made of black characters on neon purple",
+          "w": 1400,
+          "h": 1982
+        }
+      ],
+      "aspect": "4005 / 1900",
+      "trio": true
+    },
+    {
       "slug": "atomoly-aerial",
       "title": "atomoly aerial trailer",
       "kind": "creative",

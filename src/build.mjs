@@ -133,7 +133,7 @@ ${i.paras.map(p => `<p class="rise">${p}</p>`).join('\n')}
 ${i.links.length || i.pdf ? `<div class="ilinks rise">${[...(i.pdf ? [[what === 'Poster' ? 'Open the poster PDF' : 'Open the full PDF', i.pdf]] : []), ...i.links].map(([t, u]) => `<a class="ilink" href="${u}"${ext(u) || ' target="_blank"'}><span class="swap one">${ICON.arrow}</span>${t}</a>`).join('\n')}</div>` : ''}
 ${i.stack.length ? `<ul class="stack rise" aria-label="Skills and tools">${i.stack.map(s => `<li>${s}</li>`).join('')}</ul>` : ''}
 </section>
-${shots ? `<section class="wrap shots rise ${paper && tall ? 'pages' : tall && !creative ? 'phones' : i.images.length === 1 ? 'single' : 'wide'}${creative && i.images[0].w / i.images[0].h < 1.3 ? ' square' : ''}" aria-label="${paper ? what : creative ? (i.images[0].video ? 'Film' : 'Artwork') : 'Screenshots'}">${shots}</section>` : ''}
+${shots ? `<section class="wrap shots rise ${paper && tall ? 'pages' : tall && !creative ? 'phones' : i.images.length === 1 ? 'single' : i.trio ? 'trio' : 'wide'}${creative && i.images[0].w / i.images[0].h < 1.3 ? ' square' : ''}" aria-label="${paper ? what : creative ? (i.images[0].video ? 'Film' : 'Artwork') : 'Screenshots'}">${shots}</section>` : ''}
 ${i.credits ? `<section class="wrap credits rise" aria-label="Credits">${i.credits.map(c => `<p>${c}</p>`).join('')}</section>` : ''}
 <nav class="wrap nextup" aria-label="Next project"><a href="projects/${next.slug}.html"><span>Next</span><strong>${esc(name(next))}</strong>${ICON.right}</a></nav>
 </main>
