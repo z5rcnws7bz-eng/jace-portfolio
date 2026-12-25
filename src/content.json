@@ -1049,6 +1049,48 @@
       "aspect": "4 / 3"
     },
     {
+      "slug": "atomoly-aerial",
+      "title": "atomoly aerial trailer",
+      "kind": "creative",
+      "tag": "Trailer",
+      "art": {
+        "type": "clip",
+        "img": "assets/creative/atomoly-aerial-card.webp",
+        "video": "assets/creative/atomoly-aerial-card.mp4"
+      },
+      "paras": [
+        "Directed an 18-second trailer that builds the <a href=\"projects/atomoly.html\">atomoly</a> logo out of the real world. Round places seen from the air, like Logan Circle, Fermilab and Arizona crop fields, flash by, pull back into a grid of 289 photos, then swarm and pack into the ring, nucleus and orbiting dot.",
+        "The concept, pacing and type style are modelled on a trailer for a physical world data API. The animation is drawn in code, and the soundtrack is original."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Motion Design",
+        "Generative Graphics",
+        "Aerial Imagery",
+        "Sound Design"
+      ],
+      "links": [
+        [
+          "Visit atomoly.qevora.dev",
+          "https://atomoly.qevora.dev/"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/creative/atomoly-aerial.webp",
+          "alt": "atomoly aerial trailer, 18 seconds",
+          "w": 1080,
+          "h": 1080,
+          "video": "assets/creative/atomoly-aerial.mp4",
+          "sound": true
+        }
+      ],
+      "credits": [
+        "Aerial imagery: <a href=\"https://www.usgs.gov/programs/national-geospatial-program/national-map\" target=\"_blank\" rel=\"noopener\">USGS The National Map</a> and USDA NAIP, cropped and color adjusted. Field and tank locations: map data © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap contributors</a>."
+      ],
+      "aspect": "1 / 1"
+    },
+    {
       "slug": "crew-trailer",
       "title": "qu crew trailer",
       "kind": "creative",
