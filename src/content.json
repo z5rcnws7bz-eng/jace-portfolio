@@ -807,9 +807,9 @@
       "art": {
         "type": "sheets",
         "imgs": [
-          "assets/research/atomoly-heat/3.webp?v=8f1e61e0cc90",
-          "assets/research/atomoly-heat/2.webp?v=8f1e61e0cc90",
-          "assets/research/atomoly-heat/1.webp?v=8f1e61e0cc90"
+          "assets/research/atomoly-heat/3.webp?v=3735b1418394",
+          "assets/research/atomoly-heat/2.webp?v=3735b1418394",
+          "assets/research/atomoly-heat/1.webp?v=3735b1418394"
         ]
       },
       "paras": [
@@ -831,31 +831,31 @@
       ],
       "images": [
         {
-          "src": "assets/research/atomoly-heat/1.webp?v=8f1e61e0cc90",
+          "src": "assets/research/atomoly-heat/1.webp?v=3735b1418394",
           "alt": "Feeling Heat Before Touch manuscript, page 1 of 4",
           "w": 1120,
           "h": 1450
         },
         {
-          "src": "assets/research/atomoly-heat/2.webp?v=8f1e61e0cc90",
+          "src": "assets/research/atomoly-heat/2.webp?v=3735b1418394",
           "alt": "Feeling Heat Before Touch manuscript, page 2 of 4",
           "w": 1120,
           "h": 1450
         },
         {
-          "src": "assets/research/atomoly-heat/3.webp?v=8f1e61e0cc90",
+          "src": "assets/research/atomoly-heat/3.webp?v=3735b1418394",
           "alt": "Feeling Heat Before Touch manuscript, page 3 of 4",
           "w": 1120,
           "h": 1450
         },
         {
-          "src": "assets/research/atomoly-heat/4.webp?v=8f1e61e0cc90",
+          "src": "assets/research/atomoly-heat/4.webp?v=3735b1418394",
           "alt": "Feeling Heat Before Touch manuscript, page 4 of 4",
           "w": 1120,
           "h": 1450
         }
       ],
-      "pdf": "assets/research/atomoly-heat.pdf?v=8f1e61e0cc90",
+      "pdf": "assets/research/atomoly-heat.pdf?v=3735b1418394",
       "aspect": "1 / 1"
     },
     {
