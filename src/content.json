@@ -1109,6 +1109,41 @@
       "aspect": "4 / 3"
     },
     {
+      "slug": "atomoly-sense",
+      "title": "atomoly sense the world",
+      "kind": "creative",
+      "tag": "Poster",
+      "art": {
+        "type": "cover",
+        "img": "assets/creative/atomoly-sense-card.webp"
+      },
+      "paras": [
+        "Directed a poster for <a href=\"projects/atomoly.html\">atomoly</a>, the forearm wearable I’m designing. Apollo, god of light, reaches out with seven arms and pulls on bundles of thread. The atomoly ring is his halo, and the rainbow follows the blossoms on the website.",
+        "The figure is a collage of old public-domain engravings, mostly Hendrick Goltzius’s Apollo from 1588. The layout is modelled on a Hermes Agent ad. Atomoly is still a design, and no working unit exists yet."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Poster Design",
+        "Collage",
+        "Brand Identity"
+      ],
+      "links": [
+        [
+          "Visit atomoly.qevora.dev",
+          "https://atomoly.qevora.dev/"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/creative/atomoly-sense.webp",
+          "alt": "Engraved Apollo with seven arms and a rainbow atomoly ring as a halo, above the headline Sense the world",
+          "w": 2040,
+          "h": 1868
+        }
+      ],
+      "aspect": "1020 / 934"
+    },
+    {
       "slug": "qevora-retro",
       "title": "qevora retro logo",
       "kind": "creative",
