@@ -1144,23 +1144,24 @@
       "aspect": "1020 / 934"
     },
     {
-      "slug": "qevora-retro",
-      "title": "qevora retro logo",
+      "slug": "age-of-questions",
+      "title": "qevora age of questions trailer",
       "kind": "creative",
-      "tag": "Logo",
+      "tag": "Trailer",
       "art": {
-        "type": "cover",
-        "img": "assets/creative/qevora-retro-card.webp"
+        "type": "clip",
+        "img": "assets/creative/age-of-questions-card.webp",
+        "video": "assets/creative/age-of-questions-card.mp4"
       },
       "paras": [
-        "Directed a 1970s-style logo for qevora, printed in one flat orange on warm paper. The letters are chunky and lock together with thin gaps, and the q tucks into the side of the dome.",
-        "The style is modelled on an early Apple Computer letterhead. The lettering was drawn from scratch for qevora, and the dome is the qevora logo."
+        "Directed a 20-second trailer for qevora Studio. Pills, arcs, petals, rings and spheres turn into each other while the lines come up one at a time: “This is the age of questions”.",
+        "The animation, layout and pacing are modelled closely on Island’s “age of agents” trailer. The colors come from a spectrogram, every frame is drawn in code, and the soundtrack is original."
       ],
       "stack": [
         "Creative Direction",
-        "Logo Design",
-        "Brand Identity",
-        "Lettering"
+        "Motion Design",
+        "Generative Graphics",
+        "Sound Design"
       ],
       "links": [
         [
@@ -1170,10 +1171,12 @@
       ],
       "images": [
         {
-          "src": "assets/creative/qevora-retro.webp",
-          "alt": "qevora research inc. in chunky orange 1970s lettering beside the dome logo, on cream paper",
-          "w": 2400,
-          "h": 607
+          "src": "assets/creative/age-of-questions.webp",
+          "alt": "qevora age of questions trailer, 20 seconds",
+          "w": 1920,
+          "h": 672,
+          "video": "assets/creative/age-of-questions.mp4",
+          "sound": true
         }
       ],
       "aspect": "2 / 1"
@@ -2014,6 +2017,41 @@
         "Stock clips: <a href=\"https://mixkit.co/\" target=\"_blank\" rel=\"noopener\">Mixkit</a>, used in a personal, non-commercial project. Space footage: NASA. Sound effects: Freesound (CC0) and huashu-design (MIT)."
       ],
       "aspect": "16 / 9"
+    },
+    {
+      "slug": "qevora-retro",
+      "title": "qevora retro logo",
+      "kind": "creative",
+      "tag": "Logo",
+      "art": {
+        "type": "cover",
+        "img": "assets/creative/qevora-retro-card.webp"
+      },
+      "paras": [
+        "Directed a 1970s-style logo for qevora, printed in one flat orange on warm paper. The letters are chunky and lock together with thin gaps, and the q tucks into the side of the dome.",
+        "The style is modelled on an early Apple Computer letterhead. The lettering was drawn from scratch for qevora, and the dome is the qevora logo."
+      ],
+      "stack": [
+        "Creative Direction",
+        "Logo Design",
+        "Brand Identity",
+        "Lettering"
+      ],
+      "links": [
+        [
+          "Visit qevora.dev",
+          "https://qevora.dev/"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/creative/qevora-retro.webp",
+          "alt": "qevora research inc. in chunky orange 1970s lettering beside the dome logo, on cream paper",
+          "w": 2400,
+          "h": 607
+        }
+      ],
+      "aspect": "2 / 1"
     }
   ],
   "experience": [
